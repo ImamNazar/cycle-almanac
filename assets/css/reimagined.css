@@ -455,3 +455,25 @@ body[data-view]:not(.no-botanical)::before,body[data-view]:not(.no-botanical)::a
 @media(max-width:540px){body[data-view]:not(.no-botanical)::before,body[data-view]:not(.no-botanical)::after{opacity:.095}}
 body[data-theme="dark"] .studio-observation-art{color:#c5a4b5}
 @media(prefers-color-scheme:dark){body[data-theme="system"] .studio-observation-art{color:#c5a4b5}}
+
+/* In Bloom: original miniature storybook world. */
+.hero-companion:has(.bloom-world){width:min(100%,280px);max-width:280px;overflow:visible}
+.bloom-world{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px #a8799c24)}
+.bloom-creature,.bloom-eyes,.bloom-cloud,.bloom-drift,.bloom-glints{transform-box:fill-box;transform-origin:center}
+.bloom-creature{animation:bloom-breathe 4.8s ease-in-out infinite}
+.bloom-eyes{animation:bloom-blink 6.7s infinite}
+.bloom-cloud{animation:bloom-cloud 13s ease-in-out infinite alternate}
+.bloom-drift{animation:bloom-drift 8s ease-in-out infinite alternate}
+.bloom-glints{animation:bloom-glint 3.5s ease-in-out infinite alternate}
+.bloom-stem>g{transform-box:fill-box;transform-origin:center;animation:bloom-flower 5s var(--delay) ease-in-out infinite alternate}
+@keyframes bloom-breathe{50%{transform:translateY(-4px) scale(1.025,.98)}}
+@keyframes bloom-blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes bloom-cloud{to{transform:translateX(13px)}}
+@keyframes bloom-drift{to{transform:translate(9px,-13px) rotate(16deg)}}
+@keyframes bloom-glint{to{opacity:.25;transform:translateY(-5px)}}
+@keyframes bloom-flower{to{transform:rotate(13deg)}}
+body[data-theme="dark"] .bloom-sky{fill:#3c3558}
+body[data-theme="dark"] .bloom-moon{fill:#fff0b9}
+@media(prefers-color-scheme:dark){body[data-theme="system"] .bloom-sky{fill:#3c3558}body[data-theme="system"] .bloom-moon{fill:#fff0b9}}
+@media(prefers-reduced-motion:reduce){.bloom-world *{animation:none!important}}
+.quiet-motion .bloom-world *{animation:none!important}
