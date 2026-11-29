@@ -477,3 +477,14 @@ body[data-theme="dark"] .bloom-moon{fill:#fff0b9}
 @media(prefers-color-scheme:dark){body[data-theme="system"] .bloom-sky{fill:#3c3558}body[data-theme="system"] .bloom-moon{fill:#fff0b9}}
 @media(prefers-reduced-motion:reduce){.bloom-world *{animation:none!important}}
 .quiet-motion .bloom-world *{animation:none!important}
+
+/* Habitat-specific secondary motion. Keep the illustrated world calm at rest. */
+.bloom-weather{animation:bloom-rain 3.8s linear infinite}
+.bloom-butterfly{animation:bloom-flight 7s ease-in-out infinite;transform-origin:0 0}
+@keyframes bloom-rain{0%{transform:translateY(-8px);opacity:0}20%,65%{opacity:.7}100%{transform:translateY(18px);opacity:0}}
+@keyframes bloom-flight{0%,100%{transform:translate(187px,91px) rotate(-8deg)}35%{transform:translate(171px,72px) rotate(12deg)}70%{transform:translate(202px,80px) rotate(-15deg)}}
+.hero-companion:has(.bloom-world):focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:36%}
+.hero-companion:has(.bloom-world):active .bloom-creature{animation:bloom-greet .65s cubic-bezier(.2,.7,.3,1) both}
+@keyframes bloom-greet{0%,100%{transform:translateY(0)}20%{transform:scale(1.06,.94)}55%{transform:translateY(-12px) scale(.96,1.04)}80%{transform:translateY(1px) scale(1.03,.97)}}
+@media(prefers-reduced-motion:reduce){.bloom-world *{animation:none!important}}
+.quiet-motion .bloom-world *{animation:none!important}
