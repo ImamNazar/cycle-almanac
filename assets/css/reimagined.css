@@ -574,3 +574,19 @@ body[data-theme="dark"] .bloom-world .bloom-sky{fill:#302d49}body[data-theme="da
 @keyframes bloom-greeting{0%,100%{transform:none}20%{transform:scale(1.04,.94)}55%{transform:translateY(-8px) scale(.98,1.04)}80%{transform:translateY(1px) scale(1.02,.98)}}
 @media(prefers-reduced-motion:reduce){.bloom-world .bloom-creature,.companion-wave .bloom-world .bloom-creature{animation:none!important}}
 .quiet-motion .bloom-world .bloom-creature,.quiet-motion .companion-wave .bloom-world .bloom-creature{animation:none!important}
+
+/* In Bloom composition: illustration-first, shared paper and botanical accents. */
+body[data-view="today"] main .hero-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;padding:20px 16px 24px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--paper) 90%,#d5b3c8)}
+body[data-view="today"] main .hero-companion:has(.bloom-world){grid-column:2;grid-row:1;width:100%;max-width:340px;justify-self:center}
+body[data-view="today"] main .hero-copy{grid-column:1;grid-row:1;min-width:0}
+body[data-view="today"] main .bloom-playground{grid-column:1/-1;grid-row:2;justify-content:center;border-top:1px solid var(--line);padding-top:12px}
+.bloom-play-status{text-align:center}
+body[data-view="calendar"] main .cal-day{border-radius:14px 14px 10px 10px}
+body[data-view="calendar"] main .cal-day.active{outline:2px solid currentColor;outline-offset:-2px}
+body[data-view="log"] main .illustrated-choices .choice-symbol{width:56px;height:56px}
+body[data-view="log"] main .illustrated-choices .choice{min-height:92px}
+body[data-view="insights"] main .studio-observation-art{width:100%;max-width:640px;height:auto;min-height:100px}
+body[data-view="discover"] main .phase-art,body[data-view="discover"] main .discover-cover{border-radius:18px;overflow:hidden}
+body[data-view="discover"] main .discover-cover svg{display:block;width:100%;height:auto}
+.bottom-nav button[aria-current=page]{border-radius:18px;background:color-mix(in srgb,var(--paper) 82%,#d5b3c8)}
+@media(max-width:540px){body[data-view="today"] main .hero-card{grid-template-columns:minmax(0,1fr);padding:16px 12px;gap:12px}body[data-view="today"] main .hero-companion:has(.bloom-world){grid-column:1;grid-row:1;max-width:280px}body[data-view="today"] main .hero-copy{grid-column:1;grid-row:2;text-align:center}body[data-view="today"] main .bloom-playground{grid-row:3}body[data-view="today"] main .hero-copy .primary{margin-inline:auto}}
