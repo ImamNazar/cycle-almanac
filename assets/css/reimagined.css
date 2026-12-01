@@ -637,3 +637,9 @@ body[data-theme="dark"] .bottom-nav{--nav-petal:#c79bbf;--nav-leaf:#a8c4ae}
 @media(prefers-color-scheme:dark){body[data-theme="system"] .bottom-nav{--nav-petal:#c79bbf;--nav-leaf:#a8c4ae}}
 @media(prefers-reduced-motion:reduce){.bottom-nav .nav-living{animation:none!important}}
 body.quiet-motion .bottom-nav .nav-living{animation:none!important}
+
+.bloom-secret{transition:opacity .4s ease;transform-box:fill-box;transform-origin:bottom center}
+.play-secret-on .bloom-secret{opacity:1;animation:secret-emerge .65s cubic-bezier(.2,.75,.25,1) both}
+@keyframes secret-emerge{from{transform:translateY(5px) scale(.65)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.bloom-secret{animation:none!important;transition:none!important}}
+body.quiet-motion .bloom-secret{animation:none!important;transition:none!important}
