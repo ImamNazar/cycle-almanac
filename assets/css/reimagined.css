@@ -531,3 +531,13 @@ body[data-theme="dark"] .bloom-moon{fill:#fff0b9}
 @keyframes bloom-insight-sway{to{transform:rotate(7deg)}}
 @media(prefers-reduced-motion:reduce){.bloom-insight-sprig{animation:none}}
 .quiet-motion .bloom-insight-sprig{animation:none}
+
+.bloom-night-sky,.bloom-night-fireflies{display:none}
+body[data-theme="dark"] .bloom-world .bloom-sky{fill:#302d49}body[data-theme="dark"] .bloom-world .bloom-moon,body[data-theme="dark"] .bloom-world .bloom-cloud{opacity:0}body[data-theme="dark"] .bloom-world .bloom-night-sky,body[data-theme="dark"] .bloom-world .bloom-night-fireflies{display:inline}body[data-theme="dark"] .bloom-world>path{filter:brightness(.65) saturate(.7)}body[data-theme="dark"] .bloom-world .bloom-stem{filter:brightness(.82)} 
+@media(prefers-color-scheme:dark){body[data-theme="system"] .bloom-world .bloom-sky{fill:#302d49}body[data-theme="system"] .bloom-world .bloom-moon,body[data-theme="system"] .bloom-world .bloom-cloud{opacity:0}body[data-theme="system"] .bloom-world .bloom-night-sky,body[data-theme="system"] .bloom-world .bloom-night-fireflies{display:inline}body[data-theme="system"] .bloom-world>path{filter:brightness(.65) saturate(.7)}body[data-theme="system"] .bloom-world .bloom-stem{filter:brightness(.82)} }
+.bloom-night-fireflies circle{transform-box:fill-box;transform-origin:center;animation:bloom-firefly 5s ease-in-out infinite alternate}
+.bloom-night-fireflies circle:nth-child(2n){animation-delay:-2.7s}
+.bloom-night-fireflies circle:nth-child(3n){animation-delay:-1.4s}
+@keyframes bloom-firefly{0%{opacity:.2;transform:translateY(3px)}65%{opacity:1}100%{opacity:.45;transform:translate(5px,-7px)}}
+@media(prefers-reduced-motion:reduce){.bloom-night-fireflies circle{animation:none!important}}
+.quiet-motion .bloom-night-fireflies circle{animation:none!important}
