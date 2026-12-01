@@ -513,3 +513,11 @@ body[data-theme="dark"] .bloom-moon{fill:#fff0b9}
 @keyframes bloom-choice-settle{0%{transform:scale(.96)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.illustrated-choices .choice-symbol svg{animation:none!important;transition:none!important;transform:none!important}}
 .quiet-motion .illustrated-choices .choice-symbol svg{animation:none!important;transition:none!important;transform:none!important}
+
+.cal-day .phase-letter{display:flex;align-items:center;justify-content:center;gap:2px}
+.bloom-phase-mark{flex:none;pointer-events:none}
+.cal-day.active .bloom-phase-mark{transform-origin:center;animation:bloom-date-open .35s ease-out both}
+@keyframes bloom-date-open{from{transform:scale(.65);opacity:.5}to{transform:scale(1);opacity:1}}
+@media(max-width:360px){.bloom-phase-mark{width:10px;height:10px}}
+@media(prefers-reduced-motion:reduce){.cal-day.active .bloom-phase-mark{animation:none}}
+.quiet-motion .cal-day.active .bloom-phase-mark{animation:none}
