@@ -455,3 +455,208 @@ body[data-view]:not(.no-botanical)::before,body[data-view]:not(.no-botanical)::a
 @media(max-width:540px){body[data-view]:not(.no-botanical)::before,body[data-view]:not(.no-botanical)::after{opacity:.095}}
 body[data-theme="dark"] .studio-observation-art{color:#c5a4b5}
 @media(prefers-color-scheme:dark){body[data-theme="system"] .studio-observation-art{color:#c5a4b5}}
+
+/* In Bloom: original miniature storybook world. */
+.hero-companion:has(.bloom-world){width:min(100%,280px);max-width:280px;overflow:visible}
+.bloom-world{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px #a8799c24)}
+.bloom-creature,.bloom-eyes,.bloom-cloud,.bloom-drift,.bloom-glints{transform-box:fill-box;transform-origin:center}
+.bloom-creature{animation:bloom-breathe 4.8s ease-in-out infinite}
+.bloom-eyes{animation:bloom-blink 6.7s infinite}
+.bloom-cloud{animation:bloom-cloud 13s ease-in-out infinite alternate}
+.bloom-drift{animation:bloom-drift 8s ease-in-out infinite alternate}
+.bloom-glints{animation:bloom-glint 3.5s ease-in-out infinite alternate}
+.bloom-stem>g{transform-box:fill-box;transform-origin:center;animation:bloom-flower 5s var(--delay) ease-in-out infinite alternate}
+@keyframes bloom-breathe{50%{transform:translateY(-4px) scale(1.025,.98)}}
+@keyframes bloom-blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes bloom-cloud{to{transform:translateX(13px)}}
+@keyframes bloom-drift{to{transform:translate(9px,-13px) rotate(16deg)}}
+@keyframes bloom-glint{to{opacity:.25;transform:translateY(-5px)}}
+@keyframes bloom-flower{to{transform:rotate(13deg)}}
+body[data-theme="dark"] .bloom-sky{fill:#3c3558}
+body[data-theme="dark"] .bloom-moon{fill:#fff0b9}
+@media(prefers-color-scheme:dark){body[data-theme="system"] .bloom-sky{fill:#3c3558}body[data-theme="system"] .bloom-moon{fill:#fff0b9}}
+@media(prefers-reduced-motion:reduce){.bloom-world *{animation:none!important}}
+.quiet-motion .bloom-world *{animation:none!important}
+
+/* Habitat-specific secondary motion. Keep the illustrated world calm at rest. */
+.bloom-weather{animation:bloom-rain 3.8s linear infinite}
+.bloom-butterfly{animation:bloom-flight 7s ease-in-out infinite;transform-origin:0 0}
+@keyframes bloom-rain{0%{transform:translateY(-8px);opacity:0}20%,65%{opacity:.7}100%{transform:translateY(18px);opacity:0}}
+@keyframes bloom-flight{0%,100%{transform:translate(187px,91px) rotate(-8deg)}35%{transform:translate(171px,72px) rotate(12deg)}70%{transform:translate(202px,80px) rotate(-15deg)}}
+.hero-companion:has(.bloom-world):focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:36%}
+.hero-companion:has(.bloom-world):active .bloom-creature{animation:bloom-greet .65s cubic-bezier(.2,.7,.3,1) both}
+@keyframes bloom-greet{0%,100%{transform:translateY(0)}20%{transform:scale(1.06,.94)}55%{transform:translateY(-12px) scale(.96,1.04)}80%{transform:translateY(1px) scale(1.03,.97)}}
+@media(prefers-reduced-motion:reduce){.bloom-world *{animation:none!important}}
+.quiet-motion .bloom-world *{animation:none!important}
+
+.bloom-lantern{animation:bloom-lantern 4.6s ease-in-out infinite alternate}
+.bloom-ripple{transform-box:fill-box;transform-origin:center;animation:bloom-ripple 4s ease-out infinite}
+.bloom-bee-wing{transform-box:fill-box;transform-origin:center bottom;animation:bloom-wing .8s ease-in-out infinite alternate}
+@keyframes bloom-lantern{from{opacity:.35}to{opacity:.9}}
+@keyframes bloom-ripple{0%{transform:scale(.65);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@keyframes bloom-wing{to{transform:scaleX(.45)}}
+@media(prefers-reduced-motion:reduce){.bloom-world *{animation:none!important}}
+.quiet-motion .bloom-world *{animation:none!important}
+
+.bloom-touch-particles{pointer-events:none}
+.bloom-touch-particles path{transform-box:fill-box;transform-origin:center;animation:bloom-touch-flight .95s cubic-bezier(.16,.7,.35,1) both}
+@keyframes bloom-touch-flight{0%{opacity:0;transform:scale(.3)}15%{opacity:1}65%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.35)}}
+.companion-wave .bloom-creature{animation:bloom-greet .65s cubic-bezier(.2,.7,.3,1) both,bloom-breathe 4.8s .65s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bloom-world *{animation:none!important}.bloom-touch-particles{display:none}}
+.quiet-motion .bloom-world *{animation:none!important}
+.quiet-motion .bloom-touch-particles{display:none}
+
+/* Journal illustrations respond equally to every choice. */
+.illustrated-choices .choice-symbol svg{overflow:visible;transition:transform 180ms ease}
+.illustrated-choices .choice:active .choice-symbol svg{transform:scale(.94)}
+.illustrated-choices .choice.selected .choice-symbol svg{animation:bloom-choice-settle 320ms cubic-bezier(.2,.75,.3,1) both}
+@keyframes bloom-choice-settle{0%{transform:scale(.96)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.illustrated-choices .choice-symbol svg{animation:none!important;transition:none!important;transform:none!important}}
+.quiet-motion .illustrated-choices .choice-symbol svg{animation:none!important;transition:none!important;transform:none!important}
+
+.cal-day .phase-letter{display:flex;align-items:center;justify-content:center;gap:2px}
+.bloom-phase-mark{flex:none;pointer-events:none}
+.cal-day.active .bloom-phase-mark{transform-origin:center;animation:bloom-date-open .35s ease-out both}
+@keyframes bloom-date-open{from{transform:scale(.65);opacity:.5}to{transform:scale(1);opacity:1}}
+@media(max-width:360px){.bloom-phase-mark{width:10px;height:10px}}
+@media(prefers-reduced-motion:reduce){.cal-day.active .bloom-phase-mark{animation:none}}
+.quiet-motion .cal-day.active .bloom-phase-mark{animation:none}
+
+.bloom-month-flower{transform-box:fill-box;transform-origin:center;animation:bloom-month-sway 9s ease-in-out infinite alternate}
+@keyframes bloom-month-sway{to{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.bloom-month-flower{animation:none}}
+.quiet-motion .bloom-month-flower{animation:none}
+
+.bloom-insight-sprig{transform-box:fill-box;transform-origin:center bottom;animation:bloom-insight-sway 7s ease-in-out infinite alternate}
+@keyframes bloom-insight-sway{to{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.bloom-insight-sprig{animation:none}}
+.quiet-motion .bloom-insight-sprig{animation:none}
+
+.bloom-night-sky,.bloom-night-fireflies{display:none}
+body[data-theme="dark"] .bloom-world .bloom-sky{fill:#302d49}body[data-theme="dark"] .bloom-world .bloom-moon,body[data-theme="dark"] .bloom-world .bloom-cloud{opacity:0}body[data-theme="dark"] .bloom-world .bloom-night-sky,body[data-theme="dark"] .bloom-world .bloom-night-fireflies{display:inline}body[data-theme="dark"] .bloom-world>path{filter:brightness(.65) saturate(.7)}body[data-theme="dark"] .bloom-world .bloom-stem{filter:brightness(.82)} 
+@media(prefers-color-scheme:dark){body[data-theme="system"] .bloom-world .bloom-sky{fill:#302d49}body[data-theme="system"] .bloom-world .bloom-moon,body[data-theme="system"] .bloom-world .bloom-cloud{opacity:0}body[data-theme="system"] .bloom-world .bloom-night-sky,body[data-theme="system"] .bloom-world .bloom-night-fireflies{display:inline}body[data-theme="system"] .bloom-world>path{filter:brightness(.65) saturate(.7)}body[data-theme="system"] .bloom-world .bloom-stem{filter:brightness(.82)} }
+.bloom-night-fireflies circle{transform-box:fill-box;transform-origin:center;animation:bloom-firefly 5s ease-in-out infinite alternate}
+.bloom-night-fireflies circle:nth-child(2n){animation-delay:-2.7s}
+.bloom-night-fireflies circle:nth-child(3n){animation-delay:-1.4s}
+@keyframes bloom-firefly{0%{opacity:.2;transform:translateY(3px)}65%{opacity:1}100%{opacity:.45;transform:translate(5px,-7px)}}
+@media(prefers-reduced-motion:reduce){.bloom-night-fireflies circle{animation:none!important}}
+.quiet-motion .bloom-night-fireflies circle{animation:none!important}
+
+.bloom-playground{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bloom-playground button{min-height:44px}
+.bloom-play-status{flex-basis:100%;margin:0}
+.bloom-play-lantern,.bloom-play-visitor{opacity:0;transition:opacity .45s ease;pointer-events:none}
+.play-lantern-on .bloom-play-lantern,.play-visitor-on .bloom-play-visitor{opacity:1}
+.play-flowers .bloom-stem>g{animation:bloom-play-open .7s ease-out both}
+@keyframes bloom-play-open{0%{scale:.65}65%{scale:1.2}100%{scale:1}}
+@media(prefers-reduced-motion:reduce){.bloom-play-lantern,.bloom-play-visitor{transition:none}.play-flowers .bloom-stem>g{animation:none!important}}
+.quiet-motion .bloom-play-lantern,.quiet-motion .bloom-play-visitor{transition:none}
+.quiet-motion .play-flowers .bloom-stem>g{animation:none!important}
+
+.bloom-world-winter .bloom-creature{animation-duration:6.8s}
+.bloom-world-spring .bloom-creature{animation-duration:4.1s}
+.bloom-world-summer .bloom-creature{animation-duration:5.3s}
+.bloom-world-autumn .bloom-creature{animation-duration:6s}
+.bloom-world-neutral .bloom-creature{animation-duration:5.6s}
+.bloom-world-winter .bloom-drift{animation-duration:12s}
+.bloom-world-autumn .bloom-drift{animation-duration:9s}
+
+/* Habitat-specific choreography; greeting remains a separate interaction. */
+.bloom-world-winter .bloom-creature{animation:bloom-hollow-idle 8s ease-in-out infinite}
+.bloom-world-spring .bloom-creature{animation:bloom-meadow-idle 6s ease-in-out infinite}
+.bloom-world-summer .bloom-creature{animation:bloom-grove-idle 7s ease-in-out infinite}
+.bloom-world-autumn .bloom-creature{animation:bloom-woods-idle 9s ease-in-out infinite}
+@keyframes bloom-hollow-idle{0%,100%{transform:translateY(0)}35%,65%{transform:translateY(2px) scale(1.015,.98)}}
+@keyframes bloom-meadow-idle{0%,100%{transform:none}25%{transform:rotate(-3deg) translateY(-2px)}55%{transform:rotate(3deg) translateY(-4px)}80%{transform:none}}
+@keyframes bloom-grove-idle{0%,100%{transform:none}30%{transform:translateY(-5px) rotate(-2deg)}65%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes bloom-woods-idle{0%,100%{transform:none}40%{transform:rotate(-4deg) translateX(-2px)}70%{transform:rotate(2deg)}}
+.companion-wave .bloom-world .bloom-creature{animation:bloom-greeting .65s ease-in-out both}
+@keyframes bloom-greeting{0%,100%{transform:none}20%{transform:scale(1.04,.94)}55%{transform:translateY(-8px) scale(.98,1.04)}80%{transform:translateY(1px) scale(1.02,.98)}}
+@media(prefers-reduced-motion:reduce){.bloom-world .bloom-creature,.companion-wave .bloom-world .bloom-creature{animation:none!important}}
+.quiet-motion .bloom-world .bloom-creature,.quiet-motion .companion-wave .bloom-world .bloom-creature{animation:none!important}
+
+/* In Bloom composition: illustration-first, shared paper and botanical accents. */
+body[data-view="today"] main .hero-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;padding:20px 16px 24px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--paper) 90%,#d5b3c8)}
+body[data-view="today"] main .hero-companion:has(.bloom-world){grid-column:2;grid-row:1;width:100%;max-width:340px;justify-self:center}
+body[data-view="today"] main .hero-copy{grid-column:1;grid-row:1;min-width:0}
+body[data-view="today"] main .bloom-playground{grid-column:1/-1;grid-row:2;justify-content:center;border-top:1px solid var(--line);padding-top:12px}
+.bloom-play-status{text-align:center}
+body[data-view="calendar"] main .cal-day{border-radius:14px 14px 10px 10px}
+body[data-view="calendar"] main .cal-day.active{outline:2px solid currentColor;outline-offset:-2px}
+body[data-view="log"] main .illustrated-choices .choice-symbol{width:56px;height:56px}
+body[data-view="log"] main .illustrated-choices .choice{min-height:92px}
+body[data-view="insights"] main .studio-observation-art{width:100%;max-width:640px;height:auto;min-height:100px}
+body[data-view="discover"] main .phase-art,body[data-view="discover"] main .discover-cover{border-radius:18px;overflow:hidden}
+body[data-view="discover"] main .discover-cover svg{display:block;width:100%;height:auto}
+.bottom-nav button[aria-current=page]{border-radius:18px;background:color-mix(in srgb,var(--paper) 82%,#d5b3c8)}
+@media(max-width:540px){body[data-view="today"] main .hero-card{grid-template-columns:minmax(0,1fr);padding:16px 12px;gap:12px}body[data-view="today"] main .hero-companion:has(.bloom-world){grid-column:1;grid-row:1;max-width:280px}body[data-view="today"] main .hero-copy{grid-column:1;grid-row:2;text-align:center}body[data-view="today"] main .bloom-playground{grid-row:3}body[data-view="today"] main .hero-copy .primary{margin-inline:auto}}
+
+/* Storybook chapter arrivals: only on navigation, never on journal edits. */
+body[data-view] main.view-arrival{animation:bloom-chapter-arrive .38s cubic-bezier(.2,.75,.25,1) both}
+body[data-view] main.view-arrival .page-intro{animation:bloom-heading-arrive .48s cubic-bezier(.2,.75,.25,1) both}
+body[data-view="today"] main.view-arrival .hero-companion{animation:bloom-art-arrive .65s cubic-bezier(.18,.8,.25,1) both}
+body[data-view="calendar"] main.view-arrival .calendar-grid,body[data-view="log"] main.view-arrival .illustrated-choices,body[data-view="insights"] main.view-arrival .studio-observation-art,body[data-view="discover"] main.view-arrival .phase-art{animation:bloom-art-arrive .55s cubic-bezier(.18,.8,.25,1) both}
+@keyframes bloom-chapter-arrive{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes bloom-heading-arrive{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bloom-art-arrive{from{opacity:.65;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body[data-view] main.view-arrival,body[data-view] main.view-arrival *{animation-duration:0s!important}}
+body.quiet-motion[data-view] main.view-arrival,body.quiet-motion[data-view] main.view-arrival *{animation-duration:0s!important}
+
+/* Simulation owns transforms and opacity; disable legacy CSS particle animation. */
+.bloom-touch-particles.bloom-physics path{animation:none;transform-box:view-box;transform-origin:0 0}
+
+.bloom-night-panel{display:none}
+body[data-theme="dark"] .bloom-night-panel{display:inline}
+body[data-theme="dark"] .bloom-month-art{opacity:.18}
+body[data-theme="dark"] .studio-observation-art svg>g:not(:last-child),body[data-theme="dark"] .studio-observation-art svg>path{opacity:.15}
+body[data-theme="dark"] .illustrated-choices .choice-symbol{background:radial-gradient(ellipse,#52435d 0%,transparent 72%);border-radius:50%}
+body[data-theme="dark"] .illustrated-choices .choice.selected{background:#46394f;border-color:#d7b8d4}
+body[data-theme="dark"] .discover-cover,body[data-theme="dark"] .phase-art{background:#302d49}
+
+@media(prefers-color-scheme:dark){body[data-theme="system"] .bloom-night-panel{display:inline}
+body[data-theme="system"] .bloom-month-art{opacity:.18}
+body[data-theme="system"] .studio-observation-art svg>g:not(:last-child),body[data-theme="system"] .studio-observation-art svg>path{opacity:.15}
+body[data-theme="system"] .illustrated-choices .choice-symbol{background:radial-gradient(ellipse,#52435d 0%,transparent 72%);border-radius:50%}
+body[data-theme="system"] .illustrated-choices .choice.selected{background:#46394f;border-color:#d7b8d4}
+body[data-theme="system"] .discover-cover,body[data-theme="system"] .phase-art{background:#302d49}
+}
+
+/* Storybook navigation: individual gestures, never continuous motion. */
+.bottom-nav button{min-height:48px;--nav-petal:#eac0ca;--nav-leaf:#cad7bf}
+.bottom-nav .nav-living{transform-box:fill-box;transform-origin:center}
+.bottom-nav [aria-current="page"] .nav-living{animation:nav-bloom .55s cubic-bezier(.2,.75,.3,1) both}
+.bottom-nav [data-tab="calendar"][aria-current="page"] .nav-living{animation:nav-sprout .55s ease-out both}
+.bottom-nav [data-tab="log"][aria-current="page"] .nav-living{animation:nav-write .5s ease-out both}
+.bottom-nav [data-tab="insights"][aria-current="page"] .nav-living{animation:nav-twinkle .6s ease-out both}
+.bottom-nav [data-tab="discover"][aria-current="page"] .nav-living{animation:nav-twinkle .65s ease-out both}
+@keyframes nav-bloom{0%{transform:scale(.75) rotate(-12deg)}70%{transform:scale(1.08)}100%{transform:none}}
+@keyframes nav-sprout{from{transform:scaleY(.45)}to{transform:none}}
+@keyframes nav-write{from{transform:translate(2px,-2px) rotate(12deg)}to{transform:none}}
+@keyframes nav-twinkle{0%{opacity:.45;transform:scale(.8)}65%{opacity:1;transform:scale(1.12)}100%{transform:none}}
+body[data-theme="dark"] .bottom-nav{--nav-petal:#c79bbf;--nav-leaf:#a8c4ae}
+@media(prefers-color-scheme:dark){body[data-theme="system"] .bottom-nav{--nav-petal:#c79bbf;--nav-leaf:#a8c4ae}}
+@media(prefers-reduced-motion:reduce){.bottom-nav .nav-living{animation:none!important}}
+body.quiet-motion .bottom-nav .nav-living{animation:none!important}
+
+.bloom-secret{transition:opacity .4s ease;transform-box:fill-box;transform-origin:bottom center}
+.play-secret-on .bloom-secret{opacity:1;animation:secret-emerge .65s cubic-bezier(.2,.75,.25,1) both}
+@keyframes secret-emerge{from{transform:translateY(5px) scale(.65)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.bloom-secret{animation:none!important;transition:none!important}}
+body.quiet-motion .bloom-secret{animation:none!important;transition:none!important}
+
+/* Storybook editorial composition: compact reading rhythm, framed art, clear controls. */
+body[data-view] main .page-intro{padding-block:8px 14px;margin-bottom:12px}
+body[data-view] main .page-intro h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.035em}
+body[data-view="today"] main .hero-card{gap:12px;padding:16px;border-radius:24px}
+body[data-view="today"] main .hero-companion:has(.bloom-world){max-width:300px}
+body[data-view="today"] main .bloom-playground{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+body[data-view="today"] main .bloom-playground button{font-size:12px;padding:6px;white-space:normal;line-height:1.25}
+body[data-view="today"] main .bloom-play-status{grid-column:1/-1;line-height:1.5}
+body[data-view="calendar"] main .calendar-grid{border:1px solid var(--line);border-radius:20px;padding:6px;background:color-mix(in srgb,var(--paper) 96%,#c5b0ca)}
+body[data-view="calendar"] main .cal-day{border-radius:10px}
+body[data-view="log"] main .illustrated-choices .choice{min-height:78px;padding:8px 4px}
+body[data-view="log"] main .illustrated-choices .choice-symbol{width:48px;height:48px}
+body[data-view="insights"] main .studio-observation-art{border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--paper) 94%,#c9b8d0);padding:10px}
+body[data-view="discover"] main .phase-art,body[data-view="discover"] main .discover-cover{border-radius:14px;border:1px solid var(--line)}
+.bottom-nav button svg{width:28px;height:28px}
+@media(max-width:540px){body[data-view="today"] main .hero-companion:has(.bloom-world){max-width:220px}body[data-view="today"] main .hero-card{padding:12px;gap:8px}body[data-view="today"] main .bloom-playground{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-view="calendar"] main .calendar-grid{padding:3px}}
