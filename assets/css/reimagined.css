@@ -560,3 +560,17 @@ body[data-theme="dark"] .bloom-world .bloom-sky{fill:#302d49}body[data-theme="da
 .bloom-world-neutral .bloom-creature{animation-duration:5.6s}
 .bloom-world-winter .bloom-drift{animation-duration:12s}
 .bloom-world-autumn .bloom-drift{animation-duration:9s}
+
+/* Habitat-specific choreography; greeting remains a separate interaction. */
+.bloom-world-winter .bloom-creature{animation:bloom-hollow-idle 8s ease-in-out infinite}
+.bloom-world-spring .bloom-creature{animation:bloom-meadow-idle 6s ease-in-out infinite}
+.bloom-world-summer .bloom-creature{animation:bloom-grove-idle 7s ease-in-out infinite}
+.bloom-world-autumn .bloom-creature{animation:bloom-woods-idle 9s ease-in-out infinite}
+@keyframes bloom-hollow-idle{0%,100%{transform:translateY(0)}35%,65%{transform:translateY(2px) scale(1.015,.98)}}
+@keyframes bloom-meadow-idle{0%,100%{transform:none}25%{transform:rotate(-3deg) translateY(-2px)}55%{transform:rotate(3deg) translateY(-4px)}80%{transform:none}}
+@keyframes bloom-grove-idle{0%,100%{transform:none}30%{transform:translateY(-5px) rotate(-2deg)}65%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes bloom-woods-idle{0%,100%{transform:none}40%{transform:rotate(-4deg) translateX(-2px)}70%{transform:rotate(2deg)}}
+.companion-wave .bloom-world .bloom-creature{animation:bloom-greeting .65s ease-in-out both}
+@keyframes bloom-greeting{0%,100%{transform:none}20%{transform:scale(1.04,.94)}55%{transform:translateY(-8px) scale(.98,1.04)}80%{transform:translateY(1px) scale(1.02,.98)}}
+@media(prefers-reduced-motion:reduce){.bloom-world .bloom-creature,.companion-wave .bloom-world .bloom-creature{animation:none!important}}
+.quiet-motion .bloom-world .bloom-creature,.quiet-motion .companion-wave .bloom-world .bloom-creature{animation:none!important}
