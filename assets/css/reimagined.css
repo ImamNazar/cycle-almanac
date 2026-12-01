@@ -590,3 +590,14 @@ body[data-view="discover"] main .phase-art,body[data-view="discover"] main .disc
 body[data-view="discover"] main .discover-cover svg{display:block;width:100%;height:auto}
 .bottom-nav button[aria-current=page]{border-radius:18px;background:color-mix(in srgb,var(--paper) 82%,#d5b3c8)}
 @media(max-width:540px){body[data-view="today"] main .hero-card{grid-template-columns:minmax(0,1fr);padding:16px 12px;gap:12px}body[data-view="today"] main .hero-companion:has(.bloom-world){grid-column:1;grid-row:1;max-width:280px}body[data-view="today"] main .hero-copy{grid-column:1;grid-row:2;text-align:center}body[data-view="today"] main .bloom-playground{grid-row:3}body[data-view="today"] main .hero-copy .primary{margin-inline:auto}}
+
+/* Storybook chapter arrivals: only on navigation, never on journal edits. */
+body[data-view] main.view-arrival{animation:bloom-chapter-arrive .38s cubic-bezier(.2,.75,.25,1) both}
+body[data-view] main.view-arrival .page-intro{animation:bloom-heading-arrive .48s cubic-bezier(.2,.75,.25,1) both}
+body[data-view="today"] main.view-arrival .hero-companion{animation:bloom-art-arrive .65s cubic-bezier(.18,.8,.25,1) both}
+body[data-view="calendar"] main.view-arrival .calendar-grid,body[data-view="log"] main.view-arrival .illustrated-choices,body[data-view="insights"] main.view-arrival .studio-observation-art,body[data-view="discover"] main.view-arrival .phase-art{animation:bloom-art-arrive .55s cubic-bezier(.18,.8,.25,1) both}
+@keyframes bloom-chapter-arrive{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes bloom-heading-arrive{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bloom-art-arrive{from{opacity:.65;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body[data-view] main.view-arrival,body[data-view] main.view-arrival *{animation-duration:0s!important}}
+body.quiet-motion[data-view] main.view-arrival,body.quiet-motion[data-view] main.view-arrival *{animation-duration:0s!important}
