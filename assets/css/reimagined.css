@@ -601,3 +601,6 @@ body[data-view="calendar"] main.view-arrival .calendar-grid,body[data-view="log"
 @keyframes bloom-art-arrive{from{opacity:.65;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){body[data-view] main.view-arrival,body[data-view] main.view-arrival *{animation-duration:0s!important}}
 body.quiet-motion[data-view] main.view-arrival,body.quiet-motion[data-view] main.view-arrival *{animation-duration:0s!important}
+
+/* Simulation owns transforms and opacity; disable legacy CSS particle animation. */
+.bloom-touch-particles.bloom-physics path{animation:none;transform-box:view-box;transform-origin:0 0}
