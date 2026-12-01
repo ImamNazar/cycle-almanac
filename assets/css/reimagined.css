@@ -604,3 +604,19 @@ body.quiet-motion[data-view] main.view-arrival,body.quiet-motion[data-view] main
 
 /* Simulation owns transforms and opacity; disable legacy CSS particle animation. */
 .bloom-touch-particles.bloom-physics path{animation:none;transform-box:view-box;transform-origin:0 0}
+
+.bloom-night-panel{display:none}
+body[data-theme="dark"] .bloom-night-panel{display:inline}
+body[data-theme="dark"] .bloom-month-art{opacity:.18}
+body[data-theme="dark"] .studio-observation-art svg>g:not(:last-child),body[data-theme="dark"] .studio-observation-art svg>path{opacity:.15}
+body[data-theme="dark"] .illustrated-choices .choice-symbol{background:radial-gradient(ellipse,#52435d 0%,transparent 72%);border-radius:50%}
+body[data-theme="dark"] .illustrated-choices .choice.selected{background:#46394f;border-color:#d7b8d4}
+body[data-theme="dark"] .discover-cover,body[data-theme="dark"] .phase-art{background:#302d49}
+
+@media(prefers-color-scheme:dark){body[data-theme="system"] .bloom-night-panel{display:inline}
+body[data-theme="system"] .bloom-month-art{opacity:.18}
+body[data-theme="system"] .studio-observation-art svg>g:not(:last-child),body[data-theme="system"] .studio-observation-art svg>path{opacity:.15}
+body[data-theme="system"] .illustrated-choices .choice-symbol{background:radial-gradient(ellipse,#52435d 0%,transparent 72%);border-radius:50%}
+body[data-theme="system"] .illustrated-choices .choice.selected{background:#46394f;border-color:#d7b8d4}
+body[data-theme="system"] .discover-cover,body[data-theme="system"] .phase-art{background:#302d49}
+}
