@@ -526,3 +526,8 @@ body[data-theme="dark"] .bloom-moon{fill:#fff0b9}
 @keyframes bloom-month-sway{to{transform:rotate(12deg)}}
 @media(prefers-reduced-motion:reduce){.bloom-month-flower{animation:none}}
 .quiet-motion .bloom-month-flower{animation:none}
+
+.bloom-insight-sprig{transform-box:fill-box;transform-origin:center bottom;animation:bloom-insight-sway 7s ease-in-out infinite alternate}
+@keyframes bloom-insight-sway{to{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.bloom-insight-sprig{animation:none}}
+.quiet-motion .bloom-insight-sprig{animation:none}
