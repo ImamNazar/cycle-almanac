@@ -505,3 +505,11 @@ body[data-theme="dark"] .bloom-moon{fill:#fff0b9}
 @media(prefers-reduced-motion:reduce){.bloom-world *{animation:none!important}.bloom-touch-particles{display:none}}
 .quiet-motion .bloom-world *{animation:none!important}
 .quiet-motion .bloom-touch-particles{display:none}
+
+/* Journal illustrations respond equally to every choice. */
+.illustrated-choices .choice-symbol svg{overflow:visible;transition:transform 180ms ease}
+.illustrated-choices .choice:active .choice-symbol svg{transform:scale(.94)}
+.illustrated-choices .choice.selected .choice-symbol svg{animation:bloom-choice-settle 320ms cubic-bezier(.2,.75,.3,1) both}
+@keyframes bloom-choice-settle{0%{transform:scale(.96)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.illustrated-choices .choice-symbol svg{animation:none!important;transition:none!important;transform:none!important}}
+.quiet-motion .illustrated-choices .choice-symbol svg{animation:none!important;transition:none!important;transform:none!important}
