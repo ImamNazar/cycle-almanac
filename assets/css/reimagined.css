@@ -552,3 +552,11 @@ body[data-theme="dark"] .bloom-world .bloom-sky{fill:#302d49}body[data-theme="da
 @media(prefers-reduced-motion:reduce){.bloom-play-lantern,.bloom-play-visitor{transition:none}.play-flowers .bloom-stem>g{animation:none!important}}
 .quiet-motion .bloom-play-lantern,.quiet-motion .bloom-play-visitor{transition:none}
 .quiet-motion .play-flowers .bloom-stem>g{animation:none!important}
+
+.bloom-world-winter .bloom-creature{animation-duration:6.8s}
+.bloom-world-spring .bloom-creature{animation-duration:4.1s}
+.bloom-world-summer .bloom-creature{animation-duration:5.3s}
+.bloom-world-autumn .bloom-creature{animation-duration:6s}
+.bloom-world-neutral .bloom-creature{animation-duration:5.6s}
+.bloom-world-winter .bloom-drift{animation-duration:12s}
+.bloom-world-autumn .bloom-drift{animation-duration:9s}
