@@ -541,3 +541,14 @@ body[data-theme="dark"] .bloom-world .bloom-sky{fill:#302d49}body[data-theme="da
 @keyframes bloom-firefly{0%{opacity:.2;transform:translateY(3px)}65%{opacity:1}100%{opacity:.45;transform:translate(5px,-7px)}}
 @media(prefers-reduced-motion:reduce){.bloom-night-fireflies circle{animation:none!important}}
 .quiet-motion .bloom-night-fireflies circle{animation:none!important}
+
+.bloom-playground{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bloom-playground button{min-height:44px}
+.bloom-play-status{flex-basis:100%;margin:0}
+.bloom-play-lantern,.bloom-play-visitor{opacity:0;transition:opacity .45s ease;pointer-events:none}
+.play-lantern-on .bloom-play-lantern,.play-visitor-on .bloom-play-visitor{opacity:1}
+.play-flowers .bloom-stem>g{animation:bloom-play-open .7s ease-out both}
+@keyframes bloom-play-open{0%{scale:.65}65%{scale:1.2}100%{scale:1}}
+@media(prefers-reduced-motion:reduce){.bloom-play-lantern,.bloom-play-visitor{transition:none}.play-flowers .bloom-stem>g{animation:none!important}}
+.quiet-motion .bloom-play-lantern,.quiet-motion .bloom-play-visitor{transition:none}
+.quiet-motion .play-flowers .bloom-stem>g{animation:none!important}
