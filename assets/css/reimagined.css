@@ -620,3 +620,20 @@ body[data-theme="system"] .illustrated-choices .choice-symbol{background:radial-
 body[data-theme="system"] .illustrated-choices .choice.selected{background:#46394f;border-color:#d7b8d4}
 body[data-theme="system"] .discover-cover,body[data-theme="system"] .phase-art{background:#302d49}
 }
+
+/* Storybook navigation: individual gestures, never continuous motion. */
+.bottom-nav button{min-height:48px;--nav-petal:#eac0ca;--nav-leaf:#cad7bf}
+.bottom-nav .nav-living{transform-box:fill-box;transform-origin:center}
+.bottom-nav [aria-current="page"] .nav-living{animation:nav-bloom .55s cubic-bezier(.2,.75,.3,1) both}
+.bottom-nav [data-tab="calendar"][aria-current="page"] .nav-living{animation:nav-sprout .55s ease-out both}
+.bottom-nav [data-tab="log"][aria-current="page"] .nav-living{animation:nav-write .5s ease-out both}
+.bottom-nav [data-tab="insights"][aria-current="page"] .nav-living{animation:nav-twinkle .6s ease-out both}
+.bottom-nav [data-tab="discover"][aria-current="page"] .nav-living{animation:nav-twinkle .65s ease-out both}
+@keyframes nav-bloom{0%{transform:scale(.75) rotate(-12deg)}70%{transform:scale(1.08)}100%{transform:none}}
+@keyframes nav-sprout{from{transform:scaleY(.45)}to{transform:none}}
+@keyframes nav-write{from{transform:translate(2px,-2px) rotate(12deg)}to{transform:none}}
+@keyframes nav-twinkle{0%{opacity:.45;transform:scale(.8)}65%{opacity:1;transform:scale(1.12)}100%{transform:none}}
+body[data-theme="dark"] .bottom-nav{--nav-petal:#c79bbf;--nav-leaf:#a8c4ae}
+@media(prefers-color-scheme:dark){body[data-theme="system"] .bottom-nav{--nav-petal:#c79bbf;--nav-leaf:#a8c4ae}}
+@media(prefers-reduced-motion:reduce){.bottom-nav .nav-living{animation:none!important}}
+body.quiet-motion .bottom-nav .nav-living{animation:none!important}
