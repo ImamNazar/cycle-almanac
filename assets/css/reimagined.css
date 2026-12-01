@@ -643,3 +643,20 @@ body.quiet-motion .bottom-nav .nav-living{animation:none!important}
 @keyframes secret-emerge{from{transform:translateY(5px) scale(.65)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.bloom-secret{animation:none!important;transition:none!important}}
 body.quiet-motion .bloom-secret{animation:none!important;transition:none!important}
+
+/* Storybook editorial composition: compact reading rhythm, framed art, clear controls. */
+body[data-view] main .page-intro{padding-block:8px 14px;margin-bottom:12px}
+body[data-view] main .page-intro h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.035em}
+body[data-view="today"] main .hero-card{gap:12px;padding:16px;border-radius:24px}
+body[data-view="today"] main .hero-companion:has(.bloom-world){max-width:300px}
+body[data-view="today"] main .bloom-playground{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+body[data-view="today"] main .bloom-playground button{font-size:12px;padding:6px;white-space:normal;line-height:1.25}
+body[data-view="today"] main .bloom-play-status{grid-column:1/-1;line-height:1.5}
+body[data-view="calendar"] main .calendar-grid{border:1px solid var(--line);border-radius:20px;padding:6px;background:color-mix(in srgb,var(--paper) 96%,#c5b0ca)}
+body[data-view="calendar"] main .cal-day{border-radius:10px}
+body[data-view="log"] main .illustrated-choices .choice{min-height:78px;padding:8px 4px}
+body[data-view="log"] main .illustrated-choices .choice-symbol{width:48px;height:48px}
+body[data-view="insights"] main .studio-observation-art{border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--paper) 94%,#c9b8d0);padding:10px}
+body[data-view="discover"] main .phase-art,body[data-view="discover"] main .discover-cover{border-radius:14px;border:1px solid var(--line)}
+.bottom-nav button svg{width:28px;height:28px}
+@media(max-width:540px){body[data-view="today"] main .hero-companion:has(.bloom-world){max-width:220px}body[data-view="today"] main .hero-card{padding:12px;gap:8px}body[data-view="today"] main .bloom-playground{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-view="calendar"] main .calendar-grid{padding:3px}}
