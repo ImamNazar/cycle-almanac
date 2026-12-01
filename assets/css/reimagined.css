@@ -521,3 +521,8 @@ body[data-theme="dark"] .bloom-moon{fill:#fff0b9}
 @media(max-width:360px){.bloom-phase-mark{width:10px;height:10px}}
 @media(prefers-reduced-motion:reduce){.cal-day.active .bloom-phase-mark{animation:none}}
 .quiet-motion .cal-day.active .bloom-phase-mark{animation:none}
+
+.bloom-month-flower{transform-box:fill-box;transform-origin:center;animation:bloom-month-sway 9s ease-in-out infinite alternate}
+@keyframes bloom-month-sway{to{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.bloom-month-flower{animation:none}}
+.quiet-motion .bloom-month-flower{animation:none}
