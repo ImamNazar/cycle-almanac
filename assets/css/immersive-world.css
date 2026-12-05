@@ -65,3 +65,13 @@ body.world-paused #journal-atmosphere *{animation-play-state:paused}
 }
 body.quiet-motion #journal-atmosphere *,body.quiet-motion #journal-atmosphere .immersive-landscape{animation:none!important;transition:none!important}
 body.quiet-motion #journal-atmosphere :is(.depth-far,.depth-mid,.depth-near,.world-air){transform:none!important}
+
+/* Frame the visible mobile crop, rather than placing the nearest scenery outside it. */
+#journal-atmosphere.world-portrait .world-left{transform:translateX(145px)}
+#journal-atmosphere.world-portrait .world-right{transform:translateX(-145px)}
+#journal-atmosphere .world-night-particle{animation:world-firefly 3.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes world-firefly{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
+body:not(.no-botanical) #main>.panel{border-radius:9px 22px 9px 22px}
+body:not(.no-botanical) #main>.section-heading{border:0;border-radius:0 18px 0 18px}
+@media(prefers-reduced-motion:reduce){#journal-atmosphere .world-night-particle{animation:none!important}}
+body.quiet-motion #journal-atmosphere .world-night-particle{animation:none!important}
