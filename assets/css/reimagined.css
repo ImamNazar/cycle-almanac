@@ -150,7 +150,7 @@ body[data-view] .panel{animation:living-arrive .45s ease-out both}
 @media(prefers-reduced-motion:reduce){body[data-view] .panel{animation:none!important}.illustrated-choices .choice,.illustrated-choices .choice-symbol{transition:none!important}.illustrated-choices .choice:hover{transform:none!important}}
 
 /* Living Experience: bespoke botanical motifs and animated editorial illustrations */
-.page-intro{position:relative;isolation:isolate;overflow:hidden;min-height:155px;padding-right:clamp(110px,22%,210px)!important}
+.page-intro{position:relative;isolation:isolate;overflow:hidden;min-height:155px;padding-right:clamp(110px,22%,210px)}
 .page-intro-art{position:absolute;right:18px;top:50%;width:115px;height:115px;transform:translateY(-50%);display:grid;place-items:center;pointer-events:none}
 .art-orbit{position:absolute;inset:7px;border:2px dashed #b887b977;border-radius:50%;animation:almanac-orbit 36s linear infinite}
 .art-symbol{font-size:86px;line-height:1;color:#dc83a5;text-shadow:0 6px 0 #ffffff99;animation:almanac-float 3.8s ease-in-out infinite alternate}
@@ -172,7 +172,7 @@ body[data-view="discover"] .art-symbol{color:#84b996}
 @keyframes almanac-orbit{to{rotate:360deg}}
 @keyframes almanac-float{to{translate:0 -9px}}
 @keyframes almanac-spark{to{opacity:.4;scale:.8}}
-@media(max-width:540px){.page-intro{padding-right:92px!important}.page-intro-art{right:2px;width:80px;height:80px}.art-symbol{font-size:58px}.art-spark{font-size:20px}.insight-illustration{min-height:120px}.insight-sun{font-size:80px}.insight-leaf{font-size:65px}}
+@media(max-width:540px){.page-intro{padding-right:92px}.page-intro-art{right:2px;width:80px;height:80px}.art-symbol{font-size:58px}.art-spark{font-size:20px}.insight-illustration{min-height:120px}.insight-sun{font-size:80px}.insight-leaf{font-size:65px}}
 @media(prefers-reduced-motion:reduce){.art-orbit,.art-symbol,.art-spark,.insight-sun,.insight-leaf,.insight-star{animation:none!important}.discover-art{transition:none!important}.discover-card:hover .discover-art{transform:none!important}}
 
 /* Living Experience: animated data reveals and responsive calendar interactions */
@@ -255,7 +255,7 @@ body[data-view="today"] .hero-card::after{right:35%;bottom:-31%;background:#c2ad
 
 /* Cohesive editorial layout and accessible interaction states */
 :root{--space-1:8px;--space-2:12px;--space-3:16px;--space-4:24px;--radius-card:22px;--shadow:0 6px 24px #684a570c}main{padding-top:24px}main .page-intro{max-width:none;min-height:116px}main .hero-card{min-height:220px;padding:clamp(20px,4vw,36px);margin-bottom:24px;border-radius:var(--radius-card)}main .panel{border-radius:var(--radius-card)}main .living-garden{min-height:220px;margin-bottom:24px}main .illustrated-choices .choice{color:var(--ink);min-height:80px;justify-content:center;align-items:center}main .illustrated-choices .choice.selected{color:#563e56;border:2px solid #78528a}main .journal-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-1)}main .journal-history button{justify-content:space-between;text-align:left}main .date-select .link-row{flex:1 0 100%;gap:8px}main .date-select .fine{flex-basis:100%;margin:0}main .date-select .link-row button{flex:1;padding:8px 10px;font-size:.875rem}main .discover-card{display:flex;flex-direction:column;align-items:stretch}main .discover-card details{margin-top:auto}main .discover-card[hidden]{display:none}main .discover-cover{border-radius:14px}main .metric{min-width:0;overflow-wrap:anywhere}main .metric strong{font-size:clamp(1.25rem,3vw,1.8rem)}main .insight-illustration{min-height:96px}main .symptom-guide summary{min-height:44px;display:list-item;align-content:center}main .calendar-grid .cal-day.active{outline:2px solid #563e56;transform:none}main .calendar-grid .cal-day:focus-visible{z-index:3}main .choice:focus-visible{outline-offset:3px}.bottom-nav{padding-bottom:max(9px,env(safe-area-inset-bottom))}.bottom-nav button[aria-current=page]{color:#563e56}.bottom-nav button{min-width:0}.bottom-nav button svg{width:23px;height:23px}main .panel h3{font-size:1.0625rem;line-height:1.4}main .fine{overflow-wrap:anywhere}
-@media(max-width:540px){#app{padding-inline:12px}main{padding-top:16px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}main .page-intro{min-height:100px;padding-right:84px!important}main .hero-card{min-height:200px;gap:8px}main .hero-copy{min-width:0}main .hero-copy>p:not(.kicker){font-size:15px}main .hero-copy .primary{padding:10px 14px;gap:6px}main .month-explorer{grid-template-columns:90px minmax(0,1fr);gap:12px}main .month-explorer p{font-size:14px}main .living-garden{min-height:250px}main .illustrated-choices .choice-list{gap:8px}main .phase-strip{gap:8px}main .phase-art svg{height:76px}.bottom-nav{width:100%;border-radius:18px 18px 0 0;gap:2px}}
+@media(max-width:540px){#app{padding-inline:12px}main{padding-top:16px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}main .page-intro{min-height:100px;padding-right:84px}main .hero-card{min-height:200px;gap:8px}main .hero-copy{min-width:0}main .hero-copy>p:not(.kicker){font-size:15px}main .hero-copy .primary{padding:10px 14px;gap:6px}main .month-explorer{grid-template-columns:90px minmax(0,1fr);gap:12px}main .month-explorer p{font-size:14px}main .living-garden{min-height:250px}main .illustrated-choices .choice-list{gap:8px}main .phase-strip{gap:8px}main .phase-art svg{height:76px}.bottom-nav{width:100%;border-radius:18px 18px 0 0;gap:2px}}
 @media(max-width:350px){main .calendar-grid{gap:2px}main .cal-day{min-height:40px}main .month-explorer{grid-template-columns:1fr}main .hero-card{flex-wrap:wrap}main .hero-companion{margin:auto}main .date-select .link-row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){main *,main *::before,main *::after,.bottom-nav *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -272,7 +272,7 @@ body,body[data-view]{background:var(--paper);color:var(--ink)}
 .logo{font-weight:500;letter-spacing:-1.6px;font-size:30px}.logo-flower{display:none}.logo-dot{color:#9b5268}
 .privacy{font-size:12px;letter-spacing:.03em}.icon-button{background:transparent;border-color:var(--line);font-size:20px}
 main{max-width:960px;padding-top:32px}
-main .page-intro{min-height:0;margin:0 0 28px;padding:0!important;max-width:620px}
+main .page-intro{min-height:0;margin:0 0 28px;padding:0;max-width:620px}
 .page-intro-art{display:none}
 main .page-intro h1{font-weight:500;font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;line-height:1.1}
 .kicker{color:#815265;font-size:10px;letter-spacing:.16em;font-weight:650}
@@ -334,10 +334,10 @@ main button,.bottom-nav button{transition:background-color var(--studio-fast) va
 body.quiet-motion main.view-arrival .page-intro,body.quiet-motion main.view-arrival>section:nth-of-type(1),body.quiet-motion .studio-chart svg polyline,body.quiet-motion .studio-orbit .companion-body{animation:none!important}
 
 /* Screenshot audit: remove inherited visual noise and fix contrast */
-body[data-view] main .page-intro{background:none!important;box-shadow:none!important;overflow:visible;max-width:100%;margin-bottom:20px}
-body[data-view] main .page-intro::before,body[data-view] main .page-intro::after{display:none!important}
+body[data-view] main .page-intro{background:none;box-shadow:none;overflow:visible;max-width:100%;margin-bottom:20px}
+body[data-view] main .page-intro::before,body[data-view] main .page-intro::after{display:none}
 body[data-view] main .page-intro p{line-height:1.55}
-body[data-view] main .metric{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:none}
+body[data-view] main .metric{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:none}
 body[data-view] main .metric strong{color:var(--ink)!important}
 body[data-view] main .metric span{color:var(--muted)!important}
 body[data-view] main .hero-card{min-height:0;padding:24px;gap:16px}
@@ -349,7 +349,7 @@ body[data-view="log"] .choice-list:has(>.choice:nth-child(5):last-child)>.choice
 body[data-view="log"] .choice-list:has(>.choice:nth-child(5):last-child)>.choice:nth-last-child(-n+2){grid-column:span 3}
 body[data-view] main .cal-day{border-radius:9px}
 body[data-view] main .discover-search{margin-bottom:8px}body[data-view] main .studio-topic-filters{margin:10px 0 18px}
-.bottom-nav svg{fill:none!important;opacity:1!important}
+.bottom-nav svg{fill:none;opacity:1}
 @media(max-width:540px){body[data-view] main .hero-card{padding:20px;gap:8px}body[data-view] main .studio-orbit{max-width:180px}body[data-view] main .hero-companion{padding:0;margin:0}body[data-view] main .page-intro{margin-bottom:18px}body[data-view] main .page-intro h1{font-size:clamp(27px,7.5vw,32px)}}
 
 /* Responsive editorial composition */
