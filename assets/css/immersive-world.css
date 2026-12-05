@@ -1,0 +1,67 @@
+/* Immersive world: persistent, viewport-sized scenery. Content is independent of motion. */
+#journal-atmosphere{
+ --world-sky:var(--world-day-sky,#d9a7b5);--world-mist:var(--world-day-mist,#d9c5ab);
+ --world-hill:var(--world-day-hill,#a1b59c);--world-tree:var(--world-day-tree,#698c77);
+ --world-front:var(--world-day-front,#365d4c);--world-light:var(--world-day-light,#f1d098);--world-petal:#f0c6d0;
+ position:fixed;inset:0;z-index:0;display:block;opacity:1;overflow:hidden;isolation:isolate;
+ pointer-events:none;mask-image:none;-webkit-mask-image:none;background:var(--world-sky);
+}
+#journal-atmosphere .immersive-landscape{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+#journal-atmosphere .depth-far{transform:translate3d(0,var(--world-far-y,0px),0)}
+#journal-atmosphere .depth-mid{transform:translate3d(0,var(--world-mid-y,0px),0)}
+#journal-atmosphere .depth-near{transform:translate3d(0,var(--world-near-y,0px),0)}
+#journal-atmosphere .world-air{transform:translate3d(0,var(--world-air-y,0px),0)}
+#journal-atmosphere .world-stars,#journal-atmosphere .world-night-particle{display:none}
+body[data-theme=dark] #journal-atmosphere{--world-sky:#202b43;--world-mist:#40506d;--world-hill:#465c69;--world-tree:#304f55;--world-front:#1f3b41;--world-light:#ffe3a8;--world-petal:#d4b1cf}
+body[data-theme=dark] #journal-atmosphere :is(.world-stars,.world-night-particle){display:inline}
+body[data-theme=dark] #journal-atmosphere :is(.world-sun,.world-day-particle){display:none}
+@media(prefers-color-scheme:dark){
+ body[data-theme=system] #journal-atmosphere{--world-sky:#202b43;--world-mist:#40506d;--world-hill:#465c69;--world-tree:#304f55;--world-front:#1f3b41;--world-light:#ffe3a8;--world-petal:#d4b1cf}
+ body[data-theme=system] #journal-atmosphere :is(.world-stars,.world-night-particle){display:inline}
+ body[data-theme=system] #journal-atmosphere :is(.world-sun,.world-day-particle){display:none}
+}
+body{--reading-surface:#fff9ed;--reading-edge:#b7a88e;--reading-ink:#283f33}
+body[data-theme=dark]{--reading-surface:#25343b;--reading-edge:#61767b;--reading-ink:#f1e7d6}
+@media(prefers-color-scheme:dark){body[data-theme=system]{--reading-surface:#25343b;--reading-edge:#61767b;--reading-ink:#f1e7d6}}
+#app{position:relative;z-index:1}
+body:not(.no-botanical) #main{max-width:880px;margin-inline:auto}
+body:not(.no-botanical) #main>.page-intro{margin:0 0 20px;padding:0 0 20px;background:transparent;isolation:isolate}
+body:not(.no-botanical) .page-intro .journal-scene{height:clamp(160px,27vh,300px);background:transparent;margin-bottom:0;opacity:0;pointer-events:none}
+body:not(.no-botanical) .page-intro .kicker,body:not(.no-botanical) .page-intro h1,body:not(.no-botanical) .page-intro>p:last-child{position:relative;z-index:1;padding-inline:24px}
+body:not(.no-botanical) .page-intro::after{content:"";display:block;position:absolute;inset:auto 0 0;height:calc(100% - clamp(160px,27vh,300px));border-radius:24px 24px 10px 10px;background:var(--reading-surface);z-index:0;box-shadow:0 12px 40px #10241c22}
+body:not(.no-botanical) #main>:not(.page-intro){background-color:var(--reading-surface);border-radius:18px;border:1px solid var(--reading-edge);padding:20px 24px;margin-block:12px;box-sizing:border-box;color:var(--reading-ink)}
+body:not(.no-botanical) #main>.section-heading{padding:12px 24px;border-radius:14px;margin-bottom:0}
+body:not(.no-botanical) #main>.hero-card{border-radius:24px;box-shadow:0 8px 24px #10241c18}
+body:not(.no-botanical) #main>.link-row{padding:12px 20px}
+body:not(.no-botanical) #main>.discover-grid{gap:20px;background:var(--reading-surface)}
+body:not(.no-botanical) #main>.date-select{position:relative;top:auto}
+body:not(.no-botanical) .top{background:var(--reading-surface);border-bottom:1px solid var(--reading-edge)}
+body:not(.no-botanical) .bottom-nav{background:var(--reading-surface)}
+body.no-botanical #journal-atmosphere{display:none}
+.world-sway{transform-box:fill-box;transform-origin:50% 100%;animation:world-sway 6s ease-in-out var(--delay,0s) infinite alternate}
+.world-particle{animation:world-drift var(--duration,16s) linear var(--delay,0s) infinite}
+.world-clouds{animation:world-cloud 30s ease-in-out infinite alternate}
+.world-smoke{animation:world-smoke 6s ease-in-out infinite}
+.world-butterfly{animation:world-butterfly 9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.world-arrival .immersive-landscape{animation:world-arrive .7s cubic-bezier(.18,.75,.3,1) both}
+@keyframes world-sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes world-drift{0%{transform:translate(0,-40px) rotate(0deg);opacity:0}15%{opacity:.85}75%{opacity:.85}100%{transform:translate(85px,240px) rotate(160deg);opacity:0}}
+@keyframes world-cloud{from{transform:translateX(-20px)}to{transform:translateX(90px)}}
+@keyframes world-smoke{0%,100%{opacity:.15;transform:translateY(-10px)}50%{opacity:.6;transform:translateY(0)}}
+@keyframes world-butterfly{0%{transform:translate(-10px,10px) rotate(-7deg)}40%{transform:translate(65px,-38px) rotate(10deg)}100%{transform:translate(145px,24px) rotate(-12deg)}}
+@keyframes world-arrive{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+body.world-paused #journal-atmosphere *{animation-play-state:paused}
+@media(max-width:600px){
+ body:not(.no-botanical) #main>.page-intro{margin-bottom:12px;padding-bottom:14px}
+ body:not(.no-botanical) .page-intro .journal-scene{height:clamp(145px,24vh,220px)}
+ body:not(.no-botanical) .page-intro::after{height:calc(100% - clamp(145px,24vh,220px))}
+ body:not(.no-botanical) .page-intro :is(.kicker,h1),body:not(.no-botanical) .page-intro>p:last-child{padding-inline:16px}
+ body:not(.no-botanical) #main>:not(.page-intro){padding:14px 12px;margin-block:12px;border-radius:16px}
+ body:not(.no-botanical) #main>.discover-grid{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #journal-atmosphere *,#journal-atmosphere .immersive-landscape{animation:none!important;transition:none!important}
+ #journal-atmosphere :is(.depth-far,.depth-mid,.depth-near,.world-air){transform:none!important}
+}
+body.quiet-motion #journal-atmosphere *,body.quiet-motion #journal-atmosphere .immersive-landscape{animation:none!important;transition:none!important}
+body.quiet-motion #journal-atmosphere :is(.depth-far,.depth-mid,.depth-near,.world-air){transform:none!important}
