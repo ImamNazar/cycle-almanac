@@ -134,3 +134,34 @@ body.quiet-motion *{animation:none!important;transition:none!important}
 .page-intro{width:100%;max-width:none;min-width:0;padding-inline:0;grid-template-columns:minmax(0,1fr)}
 .page-intro .journal-scene{min-width:0;border-radius:0 0 34% 7% / 0 0 12% 5%}
 @media(max-width:600px){.page-intro{margin-bottom:8px;padding-bottom:8px}.page-intro .kicker{margin-bottom:5px}.page-intro h1{margin-bottom:7px}.page-intro>p:last-child{line-height:1.45}.bottom-nav button{font-size:11px}.bottom-nav button svg{width:27px;height:27px}.hero-card{padding-top:10px}.panel{padding-block:16px}}
+
+/* Acceptance pass: prioritize actual journaling, use compact consistent controls. */
+.illustrated-choices .choice-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.illustrated-choices .choice-list:has(>.choice:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.illustrated-choices .choice-list>.choice{grid-column:auto;min-width:0;min-height:76px;padding:4px 2px;margin:0}
+.illustrated-choices .choice-symbol{width:40px;height:40px}
+.illustrated-choices .choice-caption{font-size:11px;line-height:1.25}
+.phase-tile summary,.discover-card summary{list-style:none;position:relative}
+.phase-tile summary::-webkit-details-marker,.discover-card summary::-webkit-details-marker{display:none}
+.phase-tile summary::after,.discover-card summary::after{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--line);border-radius:50%;color:var(--accent);font:500 18px/1 Figtree,system-ui,sans-serif}
+.phase-tile summary::after{position:absolute;right:4px;bottom:4px;background:var(--paper)}
+.phase-tile strong{padding-right:30px}
+.discover-card summary{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line)}
+.phase-tile[open] summary::after,.discover-card details[open] summary::after{content:"−"}
+.bloom-playground{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:0}
+.bloom-playground .secondary{font-size:11px;padding:3px 2px}
+.bloom-play-status{font-size:12px;margin:2px 0}
+.hero-copy h2{font-size:clamp(28px,4vw,46px)}
+.checkin-panel .choice-group:last-of-type{border-bottom:0}
+@media(max-width:600px){
+ .hero-card{padding:8px 0 12px;gap:6px}
+ .hero-companion:has(.bloom-world){max-width:150px}
+ .hero-copy h2{font-size:28px}
+ .bloom-playground{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .bloom-playground .secondary{font-size:10px;line-height:1.3}
+ .section-heading{margin-top:18px}
+ .date-select{gap:8px;margin-bottom:8px;padding-block:10px}
+ .date-select .link-row{gap:5px}
+ .date-select .link-row button{flex:1;min-width:0;padding:7px;font-size:12px}
+}
+@media(max-width:350px){.illustrated-choices .choice-list{gap:2px}.illustrated-choices .choice-caption{font-size:10px}.illustrated-choices .choice-symbol{width:34px;height:34px}.hero-copy h2{font-size:25px}}
