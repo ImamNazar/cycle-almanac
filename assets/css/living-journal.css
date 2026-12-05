@@ -113,3 +113,19 @@ body.quiet-motion *{animation:none!important;transition:none!important}
 /* Decorative edge layers stay outside the reading area. */
 .journal-atmosphere{mask-image:linear-gradient(90deg,#000,transparent 24%,transparent 76%,#000);-webkit-mask-image:linear-gradient(90deg,#000,transparent 24%,transparent 76%,#000)}
 @media(max-width:600px){.journal-atmosphere{-webkit-mask-image:linear-gradient(90deg,#000,transparent 12%,transparent 88%,#000);mask-image:linear-gradient(90deg,#000,transparent 12%,transparent 88%,#000)}}
+
+/* Visual acceptance correction: art is a chapter frontispiece, not a text background.
+   Explicit stacking avoids inherited negative-z-index and pseudo-element conflicts. */
+.page-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding:0 0 24px;background:none;overflow:visible;border-radius:0;isolation:auto}
+.page-intro::after{display:none}
+.page-intro .journal-scene{position:relative;inset:auto;z-index:auto;height:clamp(152px,24vw,270px);overflow:hidden;border-radius:0 0 35% 5% / 0 0 11% 3%;margin:0 0 24px;background:var(--sky);isolation:isolate}
+.page-intro .journal-scene svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.page-intro .kicker,.page-intro h1,.page-intro>p:last-child{position:relative;z-index:auto;padding-inline:0;max-width:720px}
+.page-intro .kicker{margin-bottom:8px}.page-intro h1{margin-bottom:10px}
+.page-intro>p:last-child{max-width:580px}
+.hero-card{align-items:center}
+.bloom-playground{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-top:0;padding:8px 0}
+.bloom-playground .secondary{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--accent);padding:8px 4px;min-height:44px;font-size:13px;white-space:normal;box-shadow:none}
+.bloom-playground .secondary[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--ink)}
+.bloom-play-status{grid-column:1/-1;margin-top:6px}
+@media(max-width:600px){.page-intro{margin:0 0 18px;padding:0 0 12px}.page-intro .journal-scene{height:148px;margin:0 -16px 18px}.page-intro h1{font-size:clamp(32px,9vw,40px)}.page-intro>p:last-child{font-size:15px}.bloom-playground{grid-template-columns:repeat(2,minmax(0,1fr))}}
