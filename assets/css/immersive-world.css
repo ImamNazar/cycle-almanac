@@ -86,7 +86,7 @@ body:not(.no-botanical) #main>.section-heading+.panel{border-radius:0 0 4px 20px
 body:not(.no-botanical) #main>.section-heading+.idea-grid{border-radius:0 0 4px 20px;border-top:0}
 @media(max-width:600px){
  body:not(.no-botanical) #main>.discover-grid{grid-template-columns:1fr;gap:0}
- body:not(.no-botanical) .discover-card{display:grid;grid-template-columns:minmax(0,1fr);padding-block:18px}
+ body:not(.no-botanical) .discover-card:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);padding-block:18px}
  body:not(.no-botanical) .discover-card h2{overflow-wrap:break-word;word-break:normal}
  body:not(.no-botanical) .discover-card .discover-cover{max-height:128px}
  body:not(.no-botanical) .discover-card .discover-cover svg{width:100%;height:128px;object-fit:cover}
@@ -94,3 +94,6 @@ body:not(.no-botanical) #main>.section-heading+.idea-grid{border-radius:0 0 4px 
  body:not(.no-botanical) .page-intro .journal-scene{height:clamp(155px,25vh,224px)}
  body:not(.no-botanical) .page-intro::after{height:calc(100% - clamp(155px,25vh,224px))}
 }
+
+/* Preserve search and category filtering regardless of responsive display rules. */
+#main .discover-card[hidden]{display:none!important}
