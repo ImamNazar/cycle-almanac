@@ -75,3 +75,22 @@ body:not(.no-botanical) #main>.panel{border-radius:9px 22px 9px 22px}
 body:not(.no-botanical) #main>.section-heading{border:0;border-radius:0 18px 0 18px}
 @media(prefers-reduced-motion:reduce){#journal-atmosphere .world-night-particle{animation:none!important}}
 body.quiet-motion #journal-atmosphere .world-night-particle{animation:none!important}
+
+/* Visual acceptance: reveal the landmark within the exposed opening of each chapter. */
+#journal-atmosphere .world-chapter-landmark{transform:translate(0,-174px)}
+#journal-atmosphere.world-portrait .world-chapter-landmark{transform:translate(0,-226px)}
+body:not(.no-botanical) .top{margin-inline:-16px;padding-inline:16px;background:color-mix(in srgb,var(--reading-surface) 94%,transparent);border-bottom:1px solid var(--reading-edge)}
+body:not(.no-botanical) #main>.panel,body:not(.no-botanical) #main>.date-select,body:not(.no-botanical) #main>.discover-grid{border-radius:4px 20px 4px 20px;border-color:var(--reading-edge)}
+body:not(.no-botanical) #main>.section-heading{margin-bottom:-12px;border-bottom:0;border-radius:4px 20px 0 0}
+body:not(.no-botanical) #main>.section-heading+.panel{border-radius:0 0 4px 20px;border-top:0}
+body:not(.no-botanical) #main>.section-heading+.idea-grid{border-radius:0 0 4px 20px;border-top:0}
+@media(max-width:600px){
+ body:not(.no-botanical) #main>.discover-grid{grid-template-columns:1fr;gap:0}
+ body:not(.no-botanical) .discover-card{display:grid;grid-template-columns:minmax(0,1fr);padding-block:18px}
+ body:not(.no-botanical) .discover-card h2{overflow-wrap:break-word;word-break:normal}
+ body:not(.no-botanical) .discover-card .discover-cover{max-height:128px}
+ body:not(.no-botanical) .discover-card .discover-cover svg{width:100%;height:128px;object-fit:cover}
+ body:not(.no-botanical) #main>.page-intro{padding-bottom:12px}
+ body:not(.no-botanical) .page-intro .journal-scene{height:clamp(155px,25vh,224px)}
+ body:not(.no-botanical) .page-intro::after{height:calc(100% - clamp(155px,25vh,224px))}
+}
