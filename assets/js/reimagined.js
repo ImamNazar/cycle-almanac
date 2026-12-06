@@ -147,7 +147,7 @@ requestAnimationFrame(frame);
 /* One visual pause per chapter, after its primary interaction. No data or controls are moved. */
 function addScenicPassage(main){
  if(data.settings.showBotanical===false)return;
- const selectors={today:".checkin-panel",calendar:".calendar-grid",log:"#entry-date",insights:".metric-grid",discover:".studio-topic-filters"};
+ const selectors={today:".checkin-panel",calendar:".calendar-grid",log:".panel",insights:".metric-grid",discover:".studio-topic-filters"};
  const target=main.querySelector(selectors[tab]||"");
  let section=target;
  while(section&&section.parentElement!==main)section=section.parentElement;
