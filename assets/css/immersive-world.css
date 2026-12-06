@@ -108,7 +108,7 @@ body:not(.no-botanical) #main>.page-intro{padding-bottom:22px;margin-bottom:0}
 body:not(.no-botanical) .page-intro .kicker{padding-top:18px;letter-spacing:.16em}
 body:not(.no-botanical) .page-intro h1{font-size:clamp(34px,5vw,60px);line-height:1.06}
 body:not(.no-botanical) #main>:not(.page-intro){border:0;border-top:1px solid var(--reading-edge);border-radius:0;margin-block:0;padding:24px;box-shadow:none}
-body:not(.no-botanical) #main>.page-intro+*,body:not(.no-botanical) #main>.section-heading,.page-intro+*{border-top:0}
+body:not(.no-botanical) #main>.page-intro+*,body:not(.no-botanical) #main>.section-heading{border-top:0}
 body:not(.no-botanical) #main>.hero-card{border-radius:0 0 3px 24px;border-top:1px solid var(--reading-edge);box-shadow:none;padding:18px 24px}
 body:not(.no-botanical) #main>.section-heading{padding:26px 24px 8px;border-radius:0;margin:0}
 body:not(.no-botanical) #main>.section-heading+.panel,body:not(.no-botanical) #main>.section-heading+.idea-grid{border:0;border-radius:0}
