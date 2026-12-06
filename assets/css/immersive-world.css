@@ -1,0 +1,142 @@
+/* Immersive world: persistent, viewport-sized scenery. Content is independent of motion. */
+#journal-atmosphere{
+ --world-sky:var(--world-day-sky,#d9a7b5);--world-mist:var(--world-day-mist,#d9c5ab);
+ --world-hill:var(--world-day-hill,#a1b59c);--world-tree:var(--world-day-tree,#698c77);
+ --world-front:var(--world-day-front,#365d4c);--world-light:var(--world-day-light,#f1d098);--world-petal:#f0c6d0;
+ position:fixed;inset:0;z-index:0;display:block;opacity:1;overflow:hidden;isolation:isolate;
+ pointer-events:none;mask-image:none;-webkit-mask-image:none;background:var(--world-sky);
+}
+#journal-atmosphere .immersive-landscape{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+#journal-atmosphere .depth-far{transform:translate3d(0,var(--world-far-y,0px),0)}
+#journal-atmosphere .depth-mid{transform:translate3d(0,var(--world-mid-y,0px),0)}
+#journal-atmosphere .depth-near{transform:translate3d(0,var(--world-near-y,0px),0)}
+#journal-atmosphere .world-air{transform:translate3d(0,var(--world-air-y,0px),0)}
+#journal-atmosphere .world-stars,#journal-atmosphere .world-night-particle{display:none}
+body[data-theme=dark] #journal-atmosphere{--world-sky:#202b43;--world-mist:#40506d;--world-hill:#465c69;--world-tree:#304f55;--world-front:#1f3b41;--world-light:#ffe3a8;--world-petal:#d4b1cf}
+body[data-theme=dark] #journal-atmosphere :is(.world-stars,.world-night-particle){display:inline}
+body[data-theme=dark] #journal-atmosphere :is(.world-sun,.world-day-particle){display:none}
+@media(prefers-color-scheme:dark){
+ body[data-theme=system] #journal-atmosphere{--world-sky:#202b43;--world-mist:#40506d;--world-hill:#465c69;--world-tree:#304f55;--world-front:#1f3b41;--world-light:#ffe3a8;--world-petal:#d4b1cf}
+ body[data-theme=system] #journal-atmosphere :is(.world-stars,.world-night-particle){display:inline}
+ body[data-theme=system] #journal-atmosphere :is(.world-sun,.world-day-particle){display:none}
+}
+body{--reading-surface:#fff9ed;--reading-edge:#b7a88e;--reading-ink:#283f33}
+body[data-theme=dark]{--reading-surface:#25343b;--reading-edge:#61767b;--reading-ink:#f1e7d6}
+@media(prefers-color-scheme:dark){body[data-theme=system]{--reading-surface:#25343b;--reading-edge:#61767b;--reading-ink:#f1e7d6}}
+#app{position:relative;z-index:1}
+body:not(.no-botanical) #main{max-width:880px;margin-inline:auto}
+body:not(.no-botanical) #main>.page-intro{margin:0 0 20px;padding:0 0 20px;background:transparent;isolation:isolate}
+body:not(.no-botanical) .page-intro .journal-scene{height:clamp(160px,27vh,300px);background:transparent;margin-bottom:0;opacity:0;pointer-events:none}
+body:not(.no-botanical) .page-intro .kicker,body:not(.no-botanical) .page-intro h1,body:not(.no-botanical) .page-intro>p:last-child{position:relative;z-index:1;padding-inline:24px}
+body:not(.no-botanical) .page-intro::after{content:"";display:block;position:absolute;inset:auto 0 0;height:calc(100% - clamp(160px,27vh,300px));border-radius:24px 24px 10px 10px;background:var(--reading-surface);z-index:0;box-shadow:0 12px 40px #10241c22}
+body:not(.no-botanical) #main>:not(.page-intro){background-color:var(--reading-surface);border-radius:18px;border:1px solid var(--reading-edge);padding:20px 24px;margin-block:12px;box-sizing:border-box;color:var(--reading-ink)}
+body:not(.no-botanical) #main>.section-heading{padding:12px 24px;border-radius:14px;margin-bottom:0}
+body:not(.no-botanical) #main>.hero-card{border-radius:24px;box-shadow:0 8px 24px #10241c18}
+body:not(.no-botanical) #main>.link-row{padding:12px 20px}
+body:not(.no-botanical) #main>.discover-grid{gap:20px;background:var(--reading-surface)}
+body:not(.no-botanical) #main>.date-select{position:relative;top:auto}
+body:not(.no-botanical) .top{background:var(--reading-surface);border-bottom:1px solid var(--reading-edge)}
+body:not(.no-botanical) .bottom-nav{background:var(--reading-surface)}
+body.no-botanical #journal-atmosphere{display:none}
+.world-sway{transform-box:fill-box;transform-origin:50% 100%;animation:world-sway 6s ease-in-out var(--delay,0s) infinite alternate}
+.world-particle{animation:world-drift var(--duration,16s) linear var(--delay,0s) infinite}
+.world-clouds{animation:world-cloud 30s ease-in-out infinite alternate}
+.world-smoke{animation:world-smoke 6s ease-in-out infinite}
+.world-butterfly{animation:world-butterfly 9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.world-arrival .immersive-landscape{animation:world-arrive .7s cubic-bezier(.18,.75,.3,1) both}
+@keyframes world-sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes world-drift{0%{transform:translate(0,-40px) rotate(0deg);opacity:0}15%{opacity:.85}75%{opacity:.85}100%{transform:translate(85px,240px) rotate(160deg);opacity:0}}
+@keyframes world-cloud{from{transform:translateX(-20px)}to{transform:translateX(90px)}}
+@keyframes world-smoke{0%,100%{opacity:.15;transform:translateY(-10px)}50%{opacity:.6;transform:translateY(0)}}
+@keyframes world-butterfly{0%{transform:translate(-10px,10px) rotate(-7deg)}40%{transform:translate(65px,-38px) rotate(10deg)}100%{transform:translate(145px,24px) rotate(-12deg)}}
+@keyframes world-arrive{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+body.world-paused #journal-atmosphere *{animation-play-state:paused}
+@media(max-width:600px){
+ body:not(.no-botanical) #main>.page-intro{margin-bottom:12px;padding-bottom:14px}
+ body:not(.no-botanical) .page-intro .journal-scene{height:clamp(145px,24vh,220px)}
+ body:not(.no-botanical) .page-intro::after{height:calc(100% - clamp(145px,24vh,220px))}
+ body:not(.no-botanical) .page-intro :is(.kicker,h1),body:not(.no-botanical) .page-intro>p:last-child{padding-inline:16px}
+ body:not(.no-botanical) #main>:not(.page-intro){padding:14px 12px;margin-block:12px;border-radius:16px}
+ body:not(.no-botanical) #main>.discover-grid{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #journal-atmosphere *,#journal-atmosphere .immersive-landscape{animation:none!important;transition:none!important}
+ #journal-atmosphere :is(.depth-far,.depth-mid,.depth-near,.world-air){transform:none!important}
+}
+body.quiet-motion #journal-atmosphere *,body.quiet-motion #journal-atmosphere .immersive-landscape{animation:none!important;transition:none!important}
+body.quiet-motion #journal-atmosphere :is(.depth-far,.depth-mid,.depth-near,.world-air){transform:none!important}
+
+/* Frame the visible mobile crop, rather than placing the nearest scenery outside it. */
+#journal-atmosphere.world-portrait .world-left{transform:translateX(145px)}
+#journal-atmosphere.world-portrait .world-right{transform:translateX(-145px)}
+#journal-atmosphere .world-night-particle{animation:world-firefly 3.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes world-firefly{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
+body:not(.no-botanical) #main>.panel{border-radius:9px 22px 9px 22px}
+body:not(.no-botanical) #main>.section-heading{border:0;border-radius:0 18px 0 18px}
+@media(prefers-reduced-motion:reduce){#journal-atmosphere .world-night-particle{animation:none!important}}
+body.quiet-motion #journal-atmosphere .world-night-particle{animation:none!important}
+
+/* Visual acceptance: reveal the landmark within the exposed opening of each chapter. */
+#journal-atmosphere .world-chapter-landmark{transform:translate(0,-174px)}
+#journal-atmosphere.world-portrait .world-chapter-landmark{transform:translate(0,-226px)}
+body:not(.no-botanical) .top{margin-inline:-16px;padding-inline:16px;background:color-mix(in srgb,var(--reading-surface) 94%,transparent);border-bottom:1px solid var(--reading-edge)}
+body:not(.no-botanical) #main>.panel,body:not(.no-botanical) #main>.date-select,body:not(.no-botanical) #main>.discover-grid{border-radius:4px 20px 4px 20px;border-color:var(--reading-edge)}
+body:not(.no-botanical) #main>.section-heading{margin-bottom:-12px;border-bottom:0;border-radius:4px 20px 0 0}
+body:not(.no-botanical) #main>.section-heading+.panel{border-radius:0 0 4px 20px;border-top:0}
+body:not(.no-botanical) #main>.section-heading+.idea-grid{border-radius:0 0 4px 20px;border-top:0}
+@media(max-width:600px){
+ body:not(.no-botanical) #main>.discover-grid{grid-template-columns:1fr;gap:0}
+ body:not(.no-botanical) .discover-card:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);padding-block:18px}
+ body:not(.no-botanical) .discover-card h2{overflow-wrap:break-word;word-break:normal}
+ body:not(.no-botanical) .discover-card .discover-cover{max-height:128px}
+ body:not(.no-botanical) .discover-card .discover-cover svg{width:100%;height:128px;object-fit:cover}
+ body:not(.no-botanical) #main>.page-intro{padding-bottom:12px}
+ body:not(.no-botanical) .page-intro .journal-scene{height:clamp(155px,25vh,224px)}
+ body:not(.no-botanical) .page-intro::after{height:calc(100% - clamp(155px,25vh,224px))}
+}
+
+/* Preserve search and category filtering regardless of responsive display rules. */
+#main .discover-card[hidden]{display:none!important}
+
+/* Art direction pass: an illustrated journal with scenic pauses, not floating dashboard cards. */
+#journal-atmosphere .world-canopy-sway{transform-box:fill-box;transform-origin:15% 0;animation:world-canopy 8s ease-in-out var(--delay,0s) infinite alternate}
+@keyframes world-canopy{from{transform:rotate(-2.5deg)}to{transform:rotate(3.5deg)}}
+body:not(.no-botanical) #main{--scene-opening:clamp(204px,32vh,340px);--paper-radius:3px 24px 3px 24px;max-width:800px}
+body:not(.no-botanical) .page-intro .journal-scene{height:var(--scene-opening)}
+body:not(.no-botanical) .page-intro::after{height:calc(100% - var(--scene-opening));border-radius:var(--paper-radius);box-shadow:0 8px 30px #10241c18}
+body:not(.no-botanical) #main>.page-intro{padding-bottom:22px;margin-bottom:0}
+body:not(.no-botanical) .page-intro .kicker{padding-top:18px;letter-spacing:.16em}
+body:not(.no-botanical) .page-intro h1{font-size:clamp(34px,5vw,60px);line-height:1.06}
+body:not(.no-botanical) #main>:not(.page-intro){border:0;border-top:1px solid var(--reading-edge);border-radius:0;margin-block:0;padding:24px;box-shadow:none}
+body:not(.no-botanical) #main>.page-intro+*,body:not(.no-botanical) #main>.section-heading{border-top:0}
+body:not(.no-botanical) #main>.hero-card{border-radius:0 0 3px 24px;border-top:1px solid var(--reading-edge);box-shadow:none;padding:18px 24px}
+body:not(.no-botanical) #main>.section-heading{padding:26px 24px 8px;border-radius:0;margin:0}
+body:not(.no-botanical) #main>.section-heading+.panel,body:not(.no-botanical) #main>.section-heading+.idea-grid{border:0;border-radius:0}
+body:not(.no-botanical) #main>.section-heading+.idea-grid{padding-top:10px}
+body:not(.no-botanical) #main>.living-garden,body:not(.no-botanical) #main>.studio-insight-art,body:not(.no-botanical) #main>.discover-grid{border-radius:var(--paper-radius)}
+body:not(.no-botanical) #main>.living-garden{margin-block:clamp(45px,10vh,110px) 0}
+body:not(.no-botanical) #main>.studio-insight-art{margin-block:18px 0}
+body:not(.no-botanical) #main>.discover-grid{margin-top:0}
+body:not(.no-botanical) #main>.date-select{border-radius:0}
+body:not(.no-botanical) #main>:last-child{border-radius:0 0 3px 24px;margin-bottom:22px}
+body:not(.no-botanical) #main>.world-passage{display:flex;align-items:center;justify-content:center;min-height:clamp(94px,17vh,174px);background:none;border:0;box-shadow:none;padding:0;pointer-events:none}
+body:not(.no-botanical) #main>.world-passage::after{content:"";width:44px;height:1px;background:var(--world-light,#f0d098);box-shadow:0 0 10px #f2e3b9;opacity:.85}
+body:not(.no-botanical) #main>.world-passage+*{border-radius:var(--paper-radius)}
+body.no-botanical #main>.world-passage{display:none}
+body:not(.no-botanical) .bottom-nav{border:1px solid var(--reading-edge);border-radius:20px 20px 0 0}
+body:not(.no-botanical) .bottom-nav button[aria-current=page]{background:var(--soft);box-shadow:inset 0 -2px var(--accent);border-radius:12px 12px 4px 4px}
+body:not(.no-botanical) .field input,body:not(.no-botanical) .field select,body:not(.no-botanical) .field textarea{border-radius:5px 14px 5px 14px}
+@media(min-width:1000px){
+ body:not(.no-botanical) #main{max-width:740px}
+ body:not(.no-botanical) #main>.page-intro{--scene-opening:clamp(230px,35vh,355px)}
+ body:not(.no-botanical) .top{max-width:1050px;margin-inline:auto;padding-inline:26px;border-radius:0 0 14px 14px}
+}
+@media(max-width:600px){
+ body:not(.no-botanical) #main{--scene-opening:clamp(180px,27vh,242px)}
+ body:not(.no-botanical) .page-intro h1{font-size:clamp(30px,8.6vw,39px)}
+ body:not(.no-botanical) #main>:not(.page-intro){padding:16px 14px}
+ body:not(.no-botanical) #main>.hero-card{padding:16px 14px}
+ body:not(.no-botanical) #main>.section-heading{padding:22px 14px 8px}
+ body:not(.no-botanical) #main>.world-passage{padding:0;min-height:clamp(70px,13vh,110px)}
+ body:not(.no-botanical) .page-intro .kicker{padding-top:13px}
+}

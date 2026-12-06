@@ -31,13 +31,67 @@ for(const chapter of ["today","calendar","log","insights","discover"]){
  assert.equal(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
 }
 assert.equal(chapterScenes.size,5);
+// Verify the persistent world itself, not merely motion on the small chapter header.
+const world=mp.locator("#journal-atmosphere");
+const worldScenes=new Set();
+for(const chapter of ["today","calendar","log","insights","discover"]){
+ await mp.locator('.bottom-nav [data-tab="'+chapter+'"]').click();
+ await mp.waitForFunction(ch=>document.querySelector("#journal-atmosphere").dataset.chapter===ch,chapter);
+ worldScenes.add(await world.innerHTML());
+ assert.equal(await world.locator(".immersive-landscape").count(),1);
+ assert.equal(await world.evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.position==="fixed"&&s.opacity==="1"&&s.maskImage==="none"&&s.pointerEvents==="none"&&r.width>=innerWidth-1&&r.height>=innerHeight-1}),true,"Unmasked viewport world");
+ assert.equal(await world.locator(".world-particle").count(),12);
+ assert.notEqual(await world.locator(".world-sway").first().evaluate(e=>getComputedStyle(e).animationName),"none");
+ await mp.evaluate(()=>window.scrollTo(0,0));
+ await mp.waitForFunction(()=>parseFloat(document.documentElement.style.getPropertyValue("--world-near-y"))===0);
+ await mp.screenshot({path:"studio-screenshots/390-world-"+chapter+"-top.png",animations:"disabled"});
+ await mp.evaluate(()=>window.scrollTo(0,Math.max(1,document.documentElement.scrollHeight-innerHeight)*.65));
+ await mp.waitForFunction(()=>Math.abs(parseFloat(document.documentElement.style.getPropertyValue("--world-near-y")))>180);
+ const depth=await world.locator(".depth-far,.depth-mid,.depth-near").evaluateAll(nodes=>nodes.map(e=>new DOMMatrix(getComputedStyle(e).transform).m42));
+ assert.ok(Math.abs(depth[2]-depth[0])>=100,"Visible foreground/background depth separation");
+ assert.ok(Math.abs(depth[2])>Math.abs(depth[1])&&Math.abs(depth[1])>Math.abs(depth[0]));
+ await mp.screenshot({path:"studio-screenshots/390-world-"+chapter+"-scroll.png",animations:"disabled"});
+ assert.equal(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+}
+assert.equal(worldScenes.size,5);
+await mp.locator('button[aria-label="Open settings"]').click();
+await mp.locator("#setting-theme").selectOption("dark");
+await mp.locator('[data-action="save-settings"]').click();
+assert.notEqual(await world.locator(".world-stars").evaluate(e=>getComputedStyle(e).display),"none");
+assert.equal(await world.locator(".world-sun").evaluate(e=>getComputedStyle(e).display),"none");
+await mp.screenshot({path:"studio-screenshots/390-world-dark.png",animations:"disabled"});
 await mp.emulateMedia({reducedMotion:"reduce"});
 await mp.waitForFunction(()=>parseFloat(document.documentElement.style.getPropertyValue("--journal-scroll"))===0);
 assert.equal(await mp.locator(".journal-scene .depth-near").evaluate(e=>getComputedStyle(e).transform),"none");
+assert.equal(await world.locator(".depth-near").evaluate(e=>getComputedStyle(e).transform),"none");
+assert.equal(await world.locator(".world-particle").first().evaluate(e=>getComputedStyle(e).animationName),"none");
 await mp.emulateMedia({reducedMotion:"no-preference"});
 await mp.locator('button[aria-label="Open settings"]').click();
 await mp.locator("#setting-motion").check();
 await mp.locator('[data-action="save-settings"]').click();
 assert.equal(await mp.locator(".journal-scene .depth-near").evaluate(e=>getComputedStyle(e).transform),"none");
+assert.equal(await world.locator(".depth-near").evaluate(e=>getComputedStyle(e).transform),"none");
+assert.equal(await world.locator(".world-sway").first().evaluate(e=>getComputedStyle(e).animationName),"none");
 assert.deepEqual(motionErrors,[]);await motion.close();
+// Record actual browser interaction (not a simulated diagram) at mobile and desktop widths.
+for(const width of [390,1280]){
+ const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:"no-preference",recordVideo:{dir:"studio-screenshots",size:{width,height:844}}});
+ const pg=await ctx.newPage();const errors=[];pg.on("pageerror",e=>errors.push(e.message));
+ await pg.goto("http://127.0.0.1:8766/");await pg.waitForFunction(()=>!!window.__almanac);
+ await pg.locator('[data-action="finish-onboarding"]').click();
+ for(const chapter of ["today","calendar","log","insights","discover"]){
+  await pg.locator('.bottom-nav [data-tab="'+chapter+'"]').click();
+  await pg.waitForFunction(ch=>document.querySelector("#journal-atmosphere").dataset.chapter===ch,chapter);
+  assert.equal(await pg.locator(".world-canopy-sway").count(),2);
+  assert.equal(await pg.locator("#main > .world-passage").count(),1,"Each chapter has one scenic interlude");
+  await pg.waitForTimeout(750);
+  const end=await pg.evaluate(()=>Math.max(0,document.documentElement.scrollHeight-innerHeight)*.68);
+  await pg.evaluate(async end=>{const start=performance.now();await new Promise(resolve=>{function tick(now){const p=Math.min(1,(now-start)/1500);window.scrollTo(0,end*(.5-.5*Math.cos(Math.PI*p)));if(p<1)requestAnimationFrame(tick);else resolve()}requestAnimationFrame(tick)})},end);
+  await pg.waitForTimeout(500);
+  assert.ok(await pg.evaluate(()=>Math.abs(parseFloat(document.documentElement.style.getPropertyValue("--world-near-y")))>160));
+  assert.equal(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+ }
+ assert.deepEqual(errors,[]);
+ const video=pg.video();await ctx.close();await video.saveAs("studio-screenshots/immersive-motion-"+width+".webm");await video.delete();
+}
 console.log("Studio visual acceptance capture passed");}finally{if(browser)await browser.close();server.kill();}})().catch(e=>{console.error(e);process.exitCode=1});
