@@ -15,10 +15,14 @@ function validate(raw){
   if(l.sym!=null&&(!Array.isArray(l.sym)||l.sym.length>100||l.sym.some(s=>typeof s!=="string"||s.length>100)))throw Error("Invalid symptoms");
   if(l.note!=null&&(typeof l.note!=="string"||l.note.length>100000))throw Error("Invalid note");
   if(l.bbt!=null&&(!Number.isFinite(l.bbt)||l.bbt<30||l.bbt>45))throw Error("Invalid temperature");
+  if(l.lh!=null&&!["neg","pos"].includes(l.lh))throw Error("Invalid LH observation");
+  if(l.mucus!=null&&!["dry","sticky","creamy","watery","eggwhite"].includes(l.mucus))throw Error("Invalid mucus observation");
  }
  const base=fresh();d.settings={...base.settings,...(obj(d.settings)?d.settings:{})};d.rituals=obj(d.rituals)?d.rituals:{};d.universe={...base.universe,...(obj(d.universe)?d.universe:{})};
  if(!["natural","paused","hormonal"].includes(d.settings.mode))throw Error("Invalid mode");
  if(!["system","light","dark"].includes(d.settings.theme))throw Error("Invalid theme");
+ if(!["teen","adult"].includes(d.settings.age)||!["C","F"].includes(d.settings.unit)||!["mon","sun"].includes(d.settings.weekStart))throw Error("Invalid tracking preference");
+ if(!Array.isArray(d.settings.customSymptoms)||d.settings.customSymptoms.length>20||d.settings.customSymptoms.some(x=>typeof x!=="string"||x.length<1||x.length>60||x.trim()!==x)||new Set(d.settings.customSymptoms.map(x=>x.toLowerCase())).size!==d.settings.customSymptoms.length)throw Error("Invalid custom symptoms");
  if(!["rose","sage","lilac"].includes(d.universe.palette))d.universe.palette="rose";
  if(!Array.isArray(d.universe.bookmarks)||!d.universe.bookmarks.every(x=>typeof x==="string"))d.universe.bookmarks=[];
  if(!Array.isArray(d.universe.garden)||!d.universe.garden.every(x=>["daisy","fern","star"].includes(x)))d.universe.garden=[];
@@ -30,7 +34,10 @@ function create(storage){
  try{const raw=storage.getItem(KEY);if(raw)data=validate(JSON.parse(raw))}catch(e){error="Preview storage could not be read. Restore a valid backup before editing."}
  function commit(next,recover=false){if(error&&!recover)throw Error(error);const candidate=validate(next);storage.setItem(KEY,JSON.stringify(candidate));data=candidate;error=null;return snapshot()}
  function snapshot(){return clone(data)}
- return {snapshot,get error(){return error},hasLegacy(){try{return !!storage.getItem(LEGACY)}catch{return false}},copyLegacy(){const raw=storage.getItem(LEGACY);if(!raw)throw Error("No existing journal found");return commit(validate(JSON.parse(raw)),true)},restore(raw){return commit(validate(JSON.parse(raw)),true)},export(){return JSON.stringify(data,null,2)},patch(day,changes){if(!validDate(day))throw Error("Invalid date");const next=snapshot(),entry={...next.logs[day],...changes};for(const k of Object.keys(entry))if(entry[k]==null||entry[k]===""||(Array.isArray(entry[k])&&!entry[k].length))delete entry[k];if(Object.keys(entry).length)next.logs[day]=entry;else delete next.logs[day];return commit(next)},settings(changes){const next=snapshot();next.settings={...next.settings,...changes};return commit(next)},personalize(changes){const next=snapshot();next.universe={...next.universe,...changes};return commit(next)}};
+ function batch(changes){const next=snapshot();for(const [day,updates] of Object.entries(changes)){if(!validDate(day)||!obj(updates))throw Error("Invalid entry");const entry={...next.logs[day],...updates};for(const k of Object.keys(entry))if(entry[k]==null||entry[k]===""||(Array.isArray(entry[k])&&!entry[k].length))delete entry[k];if(Object.keys(entry).length)next.logs[day]=entry;else delete next.logs[day]}return commit(next)}
+ function preferences(settings,personal){const next=snapshot();next.settings={...next.settings,...settings};next.universe={...next.universe,...personal};return commit(next)}
+
+ return {snapshot,batch,preferences,get error(){return error},hasLegacy(){try{return !!storage.getItem(LEGACY)}catch{return false}},copyLegacy(){const raw=storage.getItem(LEGACY);if(!raw)throw Error("No existing journal found");return commit(validate(JSON.parse(raw)),true)},restore(raw){return commit(validate(JSON.parse(raw)),true)},export(){return JSON.stringify(data,null,2)},patch(day,changes){return batch({[day]:changes})},settings(changes){const next=snapshot();next.settings={...next.settings,...changes};return commit(next)},personalize(changes){const next=snapshot();next.universe={...next.universe,...changes};return commit(next)}};
 }
 return {create,validate,fresh,KEY,LEGACY};
 });
