@@ -1,0 +1,36 @@
+/* Private preview repository. No network, no analytics, no mutation of legacy storage. */
+(function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.UniverseStore=factory()})(typeof self!=="undefined"?self:this,function(){
+"use strict";
+const KEY="almanac.universe.preview.v1",LEGACY="almanac.v1";
+const fresh=()=>({v:1,settings:{mode:"natural",age:"teen",unit:"C",weekStart:"mon",theme:"system",quietMotion:false,showEstimates:true,showPhases:true,customSymptoms:[]},logs:{},rituals:{},universe:{companion:"Mochi",palette:"rose",bookmarks:[],garden:[]}});
+const clone=x=>JSON.parse(JSON.stringify(x));
+const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+"T00:00:00Z"))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d;
+const bounded=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+function validate(raw){
+ if(!obj(raw)||raw.v!==1||!obj(raw.logs)||Object.keys(raw.logs).length>50000)throw Error("Unsupported journal format");
+ const d=clone(raw);for(const [day,l] of Object.entries(d.logs)){
+  if(!validDate(day)||!obj(l))throw Error("Invalid entry date or value");
+  for(const [k,min,max] of [["flow",0,4],["mood",1,5],["energy",1,5],["pain",0,3]])if(l[k]!=null&&!bounded(l[k],min,max))throw Error("Invalid "+k);
+  if(l.sym!=null&&(!Array.isArray(l.sym)||l.sym.length>100||l.sym.some(s=>typeof s!=="string"||s.length>100)))throw Error("Invalid symptoms");
+  if(l.note!=null&&(typeof l.note!=="string"||l.note.length>100000))throw Error("Invalid note");
+  if(l.bbt!=null&&(!Number.isFinite(l.bbt)||l.bbt<30||l.bbt>45))throw Error("Invalid temperature");
+ }
+ const base=fresh();d.settings={...base.settings,...(obj(d.settings)?d.settings:{})};d.rituals=obj(d.rituals)?d.rituals:{};d.universe={...base.universe,...(obj(d.universe)?d.universe:{})};
+ if(!["natural","paused","hormonal"].includes(d.settings.mode))throw Error("Invalid mode");
+ if(!["system","light","dark"].includes(d.settings.theme))throw Error("Invalid theme");
+ if(!["rose","sage","lilac"].includes(d.universe.palette))d.universe.palette="rose";
+ if(!Array.isArray(d.universe.bookmarks)||!d.universe.bookmarks.every(x=>typeof x==="string"))d.universe.bookmarks=[];
+ if(!Array.isArray(d.universe.garden)||!d.universe.garden.every(x=>["daisy","fern","star"].includes(x)))d.universe.garden=[];
+ if(typeof d.universe.companion!=="string"||d.universe.companion.length>30)d.universe.companion="Mochi";
+ return d;
+}
+function create(storage){
+ let data=fresh(),error=null;
+ try{const raw=storage.getItem(KEY);if(raw)data=validate(JSON.parse(raw))}catch(e){error="Preview storage could not be read. Restore a valid backup before editing."}
+ function commit(next,recover=false){if(error&&!recover)throw Error(error);const candidate=validate(next);storage.setItem(KEY,JSON.stringify(candidate));data=candidate;error=null;return snapshot()}
+ function snapshot(){return clone(data)}
+ return {snapshot,get error(){return error},hasLegacy(){try{return !!storage.getItem(LEGACY)}catch{return false}},copyLegacy(){const raw=storage.getItem(LEGACY);if(!raw)throw Error("No existing journal found");return commit(validate(JSON.parse(raw)),true)},restore(raw){return commit(validate(JSON.parse(raw)),true)},export(){return JSON.stringify(data,null,2)},patch(day,changes){if(!validDate(day))throw Error("Invalid date");const next=snapshot(),entry={...next.logs[day],...changes};for(const k of Object.keys(entry))if(entry[k]==null||entry[k]===""||(Array.isArray(entry[k])&&!entry[k].length))delete entry[k];if(Object.keys(entry).length)next.logs[day]=entry;else delete next.logs[day];return commit(next)},settings(changes){const next=snapshot();next.settings={...next.settings,...changes};return commit(next)},personalize(changes){const next=snapshot();next.universe={...next.universe,...changes};return commit(next)}};
+}
+return {create,validate,fresh,KEY,LEGACY};
+});
