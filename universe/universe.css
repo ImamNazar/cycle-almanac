@@ -125,3 +125,18 @@ main.arrival[data-direction=back]{animation:chapter-back .30s var(--curve)}
 #sheet p:has(input[type=checkbox]) label{display:flex;align-items:center;gap:8px;min-height:44px}
 #sheet p:has(input[type=checkbox]){margin:4px 0}
 @media(prefers-reduced-motion:reduce){.companion-art *{animation:none!important}}body.quiet .companion-art *{animation:none!important}
+
+/* Finish the reading and settings surfaces. */
+.library-sources{border:1px solid var(--line);border-radius:22px 22px 22px 7px;background:var(--surface);padding:16px;margin:18px 0;line-height:1.6}
+.library-sources summary{font-weight:650;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.library-sources summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;color:var(--accent)}
+.library-sources[open] summary::after{content:"−"}
+.library-sources h3{font:500 22px Fraunces,Georgia,serif;margin:16px 0 8px}
+.library-sources ul{padding-left:20px;margin:8px 0}
+.library-sources li{margin-bottom:9px;overflow-wrap:anywhere;color:var(--muted)}
+#main:focus{outline:none}
+#main:focus-visible{outline:2px solid var(--focus);outline-offset:5px;border-radius:12px}
+#sheet{overscroll-behavior:contain;scrollbar-width:thin}
+#sheet h2{margin-bottom:12px}
+#sheet hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media(max-width:600px){#sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;padding:23px 20px calc(23px + env(safe-area-inset-bottom));max-height:88dvh}#sheet::before{content:"";display:block;width:38px;height:4px;background:var(--line);border-radius:5px;margin:-8px auto 18px}}
