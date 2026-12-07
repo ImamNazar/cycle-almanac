@@ -108,3 +108,20 @@ main.arrival[data-direction=back]{animation:chapter-back .30s var(--curve)}
 @keyframes chapter-back{from{opacity:.55;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @media(max-width:600px){.library-feature{grid-template-columns:minmax(0,1fr) 80px;padding:18px 14px}.library-feature h2{font-size:28px}.library-feature p{font-size:13px}.article-grid{grid-template-columns:1fr;gap:12px}.article-grid .article{display:grid;grid-template-columns:106px minmax(0,1fr);align-items:stretch}.article-grid .article-art{height:100%;min-height:132px;flex-direction:column;padding:23px 4px 48px}.article-art .cover-art{width:76px;height:76px}.article-art>span{left:4px;top:6px;font-size:9px;padding:4px 5px}.article-art .bookmark{bottom:5px;right:calc(50% - 22px)}.article-copy{padding:12px}.article-copy h3{font-size:21px}.article-copy p{font-size:13px}.choice svg.choice-art{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){main.arrival[data-direction]{animation:none!important}.article-grid .article:hover .cover-art,.choice[aria-pressed=true] svg.choice-art{transform:none}}body.quiet main.arrival[data-direction]{animation:none!important}body.quiet .article-grid .article:hover .cover-art,body.quiet .choice[aria-pressed=true] svg.choice-art{transform:none}
+
+/* A small, user-selected character: motion is decorative and never tied to health data. */
+.companion-art .body{transform-box:fill-box;transform-origin:50% 100%;animation:friend-idle 4.4s ease-in-out infinite}
+.companion-art .friend-eyes{transform-box:fill-box;transform-origin:center;animation:friend-blink 7s ease-in-out infinite}
+.companion-art .friend-leaf{transform-box:fill-box;transform-origin:50% 100%;animation:leaf-wave 4.4s ease-in-out infinite}
+.companion-art .friend-sparkle{transform-box:fill-box;transform-origin:center;animation:friend-glimmer 3.3s ease-in-out infinite}
+.greeted .companion-art .body{animation:friend-hello .65s var(--curve) both}
+.greeted .companion-art .friend-sparkle{animation:friend-glimmer .65s ease-in-out both}
+@keyframes friend-idle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015,.985)}}
+@keyframes friend-blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes leaf-wave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
+@keyframes friend-glimmer{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes friend-hello{0%,100%{transform:none}25%{transform:translateY(-9px) rotate(-5deg)}55%{transform:translateY(-3px) rotate(6deg)}78%{transform:scale(1.06,.94)}}
+#sheet input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:var(--accent)}
+#sheet p:has(input[type=checkbox]) label{display:flex;align-items:center;gap:8px;min-height:44px}
+#sheet p:has(input[type=checkbox]){margin:4px 0}
+@media(prefers-reduced-motion:reduce){.companion-art *{animation:none!important}}body.quiet .companion-art *{animation:none!important}
