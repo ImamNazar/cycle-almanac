@@ -4,3 +4,48 @@
 body[data-theme=dark]{color-scheme:dark;--paper:#222c29;--surface:#2d3934;--ink:#f4eee1;--muted:#c3ccbf;--line:#4c5b50;--accent:#b9d4b6;--on:#24352b;--blush:#513b49;--sage:#394c41;--lilac:#45405b;--gold:#574b35;--focus:#e2c2ea}@media(prefers-color-scheme:dark){body[data-theme=system]{color-scheme:dark;--paper:#222c29;--surface:#2d3934;--ink:#f4eee1;--muted:#c3ccbf;--line:#4c5b50;--accent:#b9d4b6;--on:#24352b;--blush:#513b49;--sage:#394c41;--lilac:#45405b;--gold:#574b35;--focus:#e2c2ea}}
 @media(max-width:600px){.private{display:none}.top{height:60px}.brand{font-size:30px}main{padding-top:22px}.hero{padding:17px 12px;gap:4px;border-radius:24px 24px 24px 7px}.hero h2{font-size:29px}.hero p{font-size:13px}.spread{grid-template-columns:1fr;gap:12px}.panel{padding:16px;border-radius:21px}.intro h1{font-size:37px}.metrics{gap:5px}.metric{padding:10px 7px}.metric strong{font-size:26px}.days{gap:4px}.day{border-radius:11px;aspect-ratio:auto}.article{grid-template-columns:48px minmax(0,1fr) 44px;gap:9px}.article-art{width:48px;height:48px;font-size:23px}.article h3{font-size:20px}.dial-controls{gap:3px}.dial-controls button{padding:5px 10px}.choice{font-size:11px}.choice svg{width:30px;height:30px}.hero .primary{padding:9px 12px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}body.quiet *,body.quiet *::before,body.quiet *::after{animation:none!important;transition:none!important}button{transition:background-color .18s,scale .15s}
+
+/* Little Universe: softer editorial rhythm and an illustrated, gesture-driven orbit. */
+:root{--dial-muted:#bdcbbb}
+.hero{background:radial-gradient(ellipse at 75% 38%,var(--surface) 4%,transparent 58%),linear-gradient(135deg,var(--blush),var(--sage));padding:28px;box-shadow:0 14px 40px #4d64500a;border:1px solid var(--line)}
+.dial svg[data-current]{touch-action:none;cursor:grab}
+.dial svg[data-current]:active{cursor:grabbing}
+.dial svg circle{transition:r .2s var(--curve),fill .25s var(--curve)}
+.dial-hint{text-align:center;margin:4px 0 0;font-size:11px!important;line-height:1.3!important}
+.intro{position:relative}
+.intro:after{content:"";position:absolute;width:40px;height:2px;border-radius:2px;background:var(--accent);opacity:.45;bottom:-9px;left:0}
+.panel{border-radius:22px 22px 22px 8px;box-shadow:0 8px 24px #34433806}
+.spread>.panel.full{border:0;background:none;box-shadow:none;padding:10px 0}
+.spread>.panel.full .choice{background:var(--surface);border-color:var(--line)}
+.spread>.panel.full .choice[aria-pressed=true]{background:var(--sage);border-color:var(--accent)}
+.choice{transition:background-color .2s,scale .15s,border-color .2s}
+.choice svg{transition:transform .3s var(--curve)}
+.choice[aria-pressed=true] svg{transform:translateY(-3px) scale(1.08)}
+.companion{background:linear-gradient(120deg,var(--sage),var(--surface));overflow:hidden}
+.companion .friend{filter:drop-shadow(0 7px 9px #56715f15)}
+.garden-scene{position:relative;width:100%;max-width:380px;margin:0 auto;aspect-ratio:8/3}
+.garden-scene>svg{width:100%;height:100%}
+.garden-plants{position:absolute;inset:0 15% 12%;display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.garden-sprite{width:25%;max-width:67px;animation:sprout .45s var(--curve) both;transform-origin:50% 100%}
+.garden-sprite svg{display:block;width:100%;height:auto}
+@keyframes sprout{from{transform:translateY(10px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.garden{gap:8px}
+.plant{display:grid;justify-items:center;align-items:center;min-width:65px;padding:5px;font-size:11px;text-transform:capitalize;gap:1px;flex:1}
+.plant svg{height:48px;width:42px}
+.summary-chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+.summary-chips span{font-size:12px;padding:7px 10px;border-radius:20px;background:var(--sage);text-transform:capitalize}
+.article-art{background:linear-gradient(155deg,var(--lilac),var(--blush))}
+.article:nth-child(3n+2) .article-art{background:linear-gradient(145deg,var(--sage),var(--gold))}
+.article:nth-child(3n) .article-art{background:linear-gradient(145deg,var(--gold),var(--blush))}
+.article h3{line-height:1.15}
+.article[hidden]{display:none!important}
+nav button{transition:background-color .25s var(--curve),color .2s}
+nav button svg{transition:transform .25s var(--curve)}
+nav button[aria-current=page] svg{transform:translateY(-2px)}
+dialog[open]{animation:sheet-in .24s var(--curve)}
+@keyframes sheet-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+body[data-theme=dark]{--dial-muted:#7e9786}
+@media(prefers-color-scheme:dark){body[data-theme=system]{--dial-muted:#7e9786}}
+@media(max-width:600px){.hero{padding:17px 13px}.hero h2{font-size:clamp(25px,7.3vw,31px)}.intro{margin-bottom:26px}.intro h1{font-size:clamp(30px,8.7vw,37px)}.spread>.panel.full{padding-inline:2px}.plant{min-width:54px}.companion{grid-template-columns:94px 1fr}.friend{width:94px}.dial-controls .subtle{padding:5px 7px;min-width:36px;font-size:12px}.day{min-height:44px}.article-art{border-radius:18px 18px 18px 5px}.panel h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){button:active{scale:1}.choice[aria-pressed=true] svg,nav button[aria-current=page] svg{transform:none}}
+body.quiet button:active{scale:1}body.quiet .choice[aria-pressed=true] svg,body.quiet nav button[aria-current=page] svg{transform:none}
