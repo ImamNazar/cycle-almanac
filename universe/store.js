@@ -2,7 +2,7 @@
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.UniverseStore=factory()})(typeof self!=="undefined"?self:this,function(){
 "use strict";
 const KEY="almanac.universe.preview.v1",LEGACY="almanac.v1";
-const fresh=()=>({v:1,settings:{mode:"natural",age:"teen",unit:"C",weekStart:"mon",theme:"system",quietMotion:false,showEstimates:true,showPhases:true,customSymptoms:[]},logs:{},rituals:{},universe:{companion:"Mochi",palette:"rose",bookmarks:[],garden:[]}});
+const fresh=()=>({v:1,settings:{mode:"natural",age:"teen",unit:"C",weekStart:"mon",theme:"system",quietMotion:false,showEstimates:true,showPhases:true,customSymptoms:[]},logs:{},rituals:{},universe:{companion:"Mochi",companionStyle:"sprout",showCompanion:true,showGarden:true,showComfort:true,palette:"rose",bookmarks:[],garden:[]}});
 const clone=x=>JSON.parse(JSON.stringify(x));
 const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+"T00:00:00Z"))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d;
@@ -27,17 +27,21 @@ function validate(raw){
  if(!Array.isArray(d.universe.bookmarks)||!d.universe.bookmarks.every(x=>typeof x==="string"))d.universe.bookmarks=[];
  if(!Array.isArray(d.universe.garden)||!d.universe.garden.every(x=>["daisy","fern","star"].includes(x)))d.universe.garden=[];
  if(typeof d.universe.companion!=="string"||d.universe.companion.length>30)d.universe.companion="Mochi";
+ if(!["sprout","cloud","moon"].includes(d.universe.companionStyle))d.universe.companionStyle="sprout";
+ for(const k of ["showCompanion","showGarden","showComfort"])if(typeof d.universe[k]!=="boolean")d.universe[k]=true;
  return d;
 }
 function create(storage){
- let data=fresh(),error=null;
- try{const raw=storage.getItem(KEY);if(raw)data=validate(JSON.parse(raw))}catch(e){error="Preview storage could not be read. Restore a valid backup before editing."}
- function commit(next,recover=false){if(error&&!recover)throw Error(error);const candidate=validate(next);storage.setItem(KEY,JSON.stringify(candidate));data=candidate;error=null;return snapshot()}
+ let data=fresh(),error=null,baseline=null,readable=false;
+ function reload(){try{baseline=storage.getItem(KEY);readable=true;data=baseline?validate(JSON.parse(baseline)):fresh();error=null}catch(e){error="Preview storage could not be read. Restore a valid backup before editing."}return snapshot()}
+ reload();
+ function commit(next,recover=false){if(error&&!recover)throw Error(error);if(!readable||storage.getItem(KEY)!==baseline)throw Error("Journal changed in another tab or storage became unavailable. Reload before saving.");const candidate=validate(next),serialized=JSON.stringify(candidate);storage.setItem(KEY,serialized);baseline=serialized;data=candidate;error=null;return snapshot()}
+ function erase(){if(!readable||storage.getItem(KEY)!==baseline)throw Error("Journal changed in another tab. Reload before clearing.");storage.removeItem(KEY);baseline=null;data=fresh();error=null;return snapshot()}
  function snapshot(){return clone(data)}
  function batch(changes){const next=snapshot();for(const [day,updates] of Object.entries(changes)){if(!validDate(day)||!obj(updates))throw Error("Invalid entry");const entry={...next.logs[day],...updates};for(const k of Object.keys(entry))if(entry[k]==null||entry[k]===""||(Array.isArray(entry[k])&&!entry[k].length))delete entry[k];if(Object.keys(entry).length)next.logs[day]=entry;else delete next.logs[day]}return commit(next)}
  function preferences(settings,personal){const next=snapshot();next.settings={...next.settings,...settings};next.universe={...next.universe,...personal};return commit(next)}
 
- return {snapshot,batch,preferences,get error(){return error},hasLegacy(){try{return !!storage.getItem(LEGACY)}catch{return false}},copyLegacy(){const raw=storage.getItem(LEGACY);if(!raw)throw Error("No existing journal found");return commit(validate(JSON.parse(raw)),true)},restore(raw){return commit(validate(JSON.parse(raw)),true)},export(){return JSON.stringify(data,null,2)},patch(day,changes){return batch({[day]:changes})},settings(changes){const next=snapshot();next.settings={...next.settings,...changes};return commit(next)},personalize(changes){const next=snapshot();next.universe={...next.universe,...changes};return commit(next)}};
+ return {snapshot,batch,preferences,reload,erase,get error(){return error},hasLegacy(){try{return !!storage.getItem(LEGACY)}catch{return false}},copyLegacy(){const raw=storage.getItem(LEGACY);if(!raw)throw Error("No existing journal found");return commit(validate(JSON.parse(raw)),true)},restore(raw){return commit(validate(JSON.parse(raw)),true)},export(){return JSON.stringify(data,null,2)},patch(day,changes){return batch({[day]:changes})},settings(changes){const next=snapshot();next.settings={...next.settings,...changes};return commit(next)},personalize(changes){const next=snapshot();next.universe={...next.universe,...changes};return commit(next)}};
 }
 return {create,validate,fresh,KEY,LEGACY};
 });
