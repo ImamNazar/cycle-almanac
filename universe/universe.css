@@ -192,3 +192,23 @@ body[data-theme=dark] .orbit-legend i.legend-bleed{background:#e2a4bf}
 .day-ribbon{padding-top:14px}
 }
 @media(prefers-reduced-motion:reduce){.orbit-flower{animation:none!important}}body.quiet .orbit-flower{animation:none!important}
+
+/* The calendar and journal have their own visual rhythm, with less repeated chrome. */
+.calendar-legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;margin:16px 0 2px;color:var(--muted);font-size:11px;line-height:1.45}
+.calendar-legend span{display:inline-flex;align-items:center;gap:6px}
+.calendar-legend i{display:inline-block;width:12px;height:12px;border-radius:5px;background:var(--blush);border:1px solid var(--line)}
+.calendar-legend .legend-estimate{border:1px dashed #a46e88;background:transparent}
+.calendar-legend .legend-log{width:6px;height:6px;border:none;border-radius:50%;background:var(--accent)}
+.day.has-log:before{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--accent);top:5px;right:6px}
+.day.has-log[aria-pressed=true]{outline-offset:1px}
+.month-head .round{background:var(--paper)}
+body[data-chapter=log] main>.panel:first-of-type{background:transparent;border:0;box-shadow:none;padding-inline:0}
+body[data-chapter=log] main>.panel:first-of-type .choice{background:var(--surface);border:1px solid var(--line)}
+body[data-chapter=log] main>.panel:first-of-type .choice[aria-pressed=true]{background:var(--sage);border-color:var(--accent)}
+body[data-chapter=log] main>.panel:first-of-type .section{padding-top:8px;border-top:1px solid var(--line)}
+body[data-chapter=insights] main>.panel:first-of-type{background:linear-gradient(145deg,var(--surface),var(--paper));border-radius:26px 26px 26px 9px}
+nav{border-radius:26px 26px 0 0;box-shadow:0 -8px 35px #34433810}
+nav button{position:relative}
+nav button[aria-current=page]:before{content:"";position:absolute;top:5px;left:50%;width:16px;height:2px;transform:translateX(-50%);border-radius:2px;background:var(--accent);opacity:.65}
+nav button[aria-current=page] svg{margin-top:4px}
+@media(max-width:600px){.calendar-legend{gap:7px 10px}.calendar-legend span{font-size:10px}.day.has-log:before{top:4px;right:4px}}
