@@ -140,3 +140,13 @@ main.arrival[data-direction=back]{animation:chapter-back .30s var(--curve)}
 #sheet h2{margin-bottom:12px}
 #sheet hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 @media(max-width:600px){#sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;padding:23px 20px calc(23px + env(safe-area-inset-bottom));max-height:88dvh}#sheet::before{content:"";display:block;width:38px;height:4px;background:var(--line);border-radius:5px;margin:-8px auto 18px}}
+
+.symptom-pair{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:23px;background:var(--surface);max-width:100%}
+.symptom-pair .chip{border:0;max-width:100%;overflow-wrap:anywhere}
+.symptom-help{flex:none;width:44px;height:44px;min-height:44px;color:var(--accent);font-weight:700;border-radius:50%;background:transparent}
+.pattern-list{display:grid;gap:8px;margin:14px 0}
+.pattern-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--paper);padding:12px 14px;border-radius:14px;font-size:14px}
+.pattern-row>div{display:grid;gap:5px}.pattern-row small{color:var(--muted);font-size:12px}
+.pattern-row>span{font-variant-numeric:tabular-nums;flex:none;color:var(--ink)}
+.report-preview{display:block;width:100%;min-height:240px;max-height:45dvh;resize:vertical;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;font:14px/1.6 Figtree,system-ui,sans-serif;color:var(--ink)}
+@media(max-width:600px){.symptom-pair .chip{padding-inline:10px}.pattern-row{padding:10px 12px}}
