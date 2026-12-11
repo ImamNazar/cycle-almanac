@@ -20,7 +20,9 @@ jobs:
       - name: Run community page regression tests
         run: node tests/community-render.cjs
       - name: Verify new local data layer
-        run: node tests/universe-store.cjs
+        run: |
+          node tests/universe-store.cjs
+          node tests/universe-backup.cjs
       - name: Install Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1
