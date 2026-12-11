@@ -260,3 +260,35 @@ body[data-chapter=today] .intro p{font-size:13px}
 .daily-first .daily-check .choice svg{width:33px;height:33px}
 .tiny-companion{margin-top:10px}
 }
+
+/* Quiet botanical world, independent of cycle state. Decorative layers never intercept touch. */
+body{isolation:isolate}
+#journal-world{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;--world-scroll:0px;--world-tint:var(--blush)}
+body[data-chapter=calendar] #journal-world{--world-tint:var(--sage)}
+body[data-chapter=log] #journal-world{--world-tint:var(--blush)}
+body[data-chapter=insights] #journal-world{--world-tint:var(--lilac)}
+body[data-chapter=discover] #journal-world{--world-tint:var(--gold)}
+.world-wash{position:absolute;inset:0;background:radial-gradient(ellipse at 3% 5%,var(--world-tint),transparent 50%),radial-gradient(ellipse at 99% 95%,var(--sage),transparent 48%);opacity:.56}
+.world-plant{position:absolute;width:clamp(180px,23vw,340px);bottom:-80px;opacity:.44;transform:translate3d(0,calc(-1 * var(--world-scroll)),0);will-change:transform}
+.world-left{left:-66px}.world-right{right:-66px;bottom:-18px;transform:translate3d(0,calc(-.55 * var(--world-scroll)),0)}
+.world-plant svg{display:block;width:100%;height:auto}.world-mirror{transform:scaleX(-1)}
+.world-bloom{transform-box:fill-box;transform-origin:center;animation:world-sway 9s ease-in-out infinite alternate}
+.world-right .world-bloom{animation-delay:-4s}
+.world-petals{position:absolute;inset:0;overflow:hidden}
+.world-petals i{position:absolute;top:-22px;left:calc(3% + var(--petal-i) * 2.8%);width:9px;height:15px;border-radius:70% 10% 70% 15%;background:#dfb8ca;opacity:.30;animation:world-drift calc(17s + var(--petal-i) * 2s) linear infinite;animation-delay:calc(-4s * var(--petal-i))}
+.world-petals i:nth-child(even){left:auto;right:calc(2% + var(--petal-i) * 2%)}
+@keyframes world-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes world-drift{0%{translate:0 -3vh;rotate:-30deg;opacity:0}15%{opacity:.30}80%{opacity:.24}100%{translate:34px 108vh;rotate:230deg;opacity:0}}
+@media(max-width:900px){.world-plant{width:190px;opacity:.18;bottom:-100px}.world-left{left:-100px}.world-right{right:-100px}.world-petals{opacity:.55}}
+@media(max-width:600px){.world-wash{opacity:.45}.world-plant{width:155px;bottom:-70px;opacity:.12}.world-left{left:-78px}.world-right{right:-78px}.world-petals i{width:6px;height:9px;opacity:.15}}
+body.quiet .world-plant,body.quiet .world-bloom,body.quiet .world-petals i{animation:none!important;transform:none!important;will-change:auto}
+body.quiet .world-right .world-mirror{transform:scaleX(-1)!important}
+body.quiet .world-petals{display:none}
+@media(prefers-reduced-motion:reduce){.world-plant,.world-bloom,.world-petals i{animation:none!important;transform:none!important;will-change:auto}.world-petals{display:none}}
+.phase-mark{display:inline-block;width:8px;height:3px;border-radius:3px;background:var(--phase-mark,var(--muted))}
+.phase-spring{--phase-mark:#779b79}.phase-summer{--phase-mark:#b78e40}.phase-autumn{--phase-mark:#a18ab7}.phase-winter{--phase-mark:#b16b8a}
+.day .phase-mark{position:absolute;left:calc(50% - 4px);bottom:5px}
+.phase-legend{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);margin-top:9px}
+.phase-legend span{display:inline-flex;gap:4px;align-items:center}
+.observation-row{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:48px}
+.observation-row>span{font-size:12px;text-align:right;color:var(--muted);overflow-wrap:anywhere}
