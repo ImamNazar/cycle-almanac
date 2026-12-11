@@ -14,11 +14,15 @@ jobs:
           node-version: '22'
       - name: Check JavaScript syntax
         run: |
-          for file in assets/js/*.js sw.js tests/*.js tests/*.cjs; do node --check "$file"; done
+          for file in assets/js/*.js universe/*.js sw.js tests/*.js tests/*.cjs; do node --check "$file"; done
       - name: Run cycle engine tests
         run: node tests/engine.test.js
       - name: Run community page regression tests
         run: node tests/community-render.cjs
+      - name: Verify new local data layer
+        run: |
+          node tests/universe-store.cjs
+          node tests/universe-backup.cjs
       - name: Install Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1
@@ -31,6 +35,15 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Run browser smoke tests (mobile and desktop)
         run: node tests/browser.test.js
+      - name: Verify Little Universe independent preview
+        run: node tests/universe-browser.cjs
+      - name: Upload Universe screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: universe-screenshots
+          path: universe-screenshots/
+          if-no-files-found: warn
       - name: Capture Studio visual acceptance screenshots
         run: node tests/studio-visual.cjs
       - name: Upload Studio screenshots
