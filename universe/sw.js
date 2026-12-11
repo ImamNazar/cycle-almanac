@@ -1,6 +1,6 @@
 /* Standalone preview app shell. Never intercept unrelated same-origin resources. */
-const CACHE="little-universe-preview-v6";
-const FILES=["./","index.html","universe.css","universe.js","illustrations.js","store.js","manifest.webmanifest","../assets/js/engine.js","../assets/js/content.js","../assets/fonts/fraunces.woff2","../assets/fonts/figtree.woff2","../assets/icons/favicon.svg","../assets/icons/apple-touch-icon.png","../assets/icons/icon-192.png","../assets/icons/icon-512.png"];
+const CACHE="little-universe-preview-v7";
+const FILES=["./","index.html","universe.css","universe.js","illustrations.js","store.js","backup.js","manifest.webmanifest","../assets/js/engine.js","../assets/js/content.js","../assets/fonts/fraunces.woff2","../assets/fonts/figtree.woff2","../assets/icons/favicon.svg","../assets/icons/apple-touch-icon.png","../assets/icons/icon-192.png","../assets/icons/icon-512.png"];
 const scope=new URL(self.registration.scope),allowed=new Set(FILES.map(f=>new URL(f,scope).href));
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(new URL(f,scope),{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("little-universe-preview-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
