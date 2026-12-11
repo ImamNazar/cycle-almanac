@@ -212,3 +212,51 @@ nav button{position:relative}
 nav button[aria-current=page]:before{content:"";position:absolute;top:5px;left:50%;width:16px;height:2px;transform:translateX(-50%);border-radius:2px;background:var(--accent);opacity:.65}
 nav button[aria-current=page] svg{margin-top:4px}
 @media(max-width:600px){.calendar-legend{gap:7px 10px}.calendar-legend span{font-size:10px}.day.has-log:before{top:4px;right:4px}}
+
+/* Consolidated design: a compact, illustrated daily page, with tracking ahead of decorations. */
+:root{--chapter-tint:var(--blush)}
+body[data-chapter=calendar]{--chapter-tint:var(--sage)}body[data-chapter=log]{--chapter-tint:var(--blush)}body[data-chapter=insights]{--chapter-tint:var(--lilac)}body[data-chapter=discover]{--chapter-tint:var(--gold)}
+.intro:after{background:var(--accent)}.intro>.chapter-art{border-radius:35%;background:radial-gradient(ellipse,var(--chapter-tint),transparent 72%)}
+.universe-hero{background:radial-gradient(ellipse at 72% 48%,var(--surface),transparent 70%),linear-gradient(120deg,var(--blush),var(--sage));box-shadow:0 9px 28px #35433a0d}
+.orbit-botanicals{pointer-events:none}
+.daily-first{margin-top:12px;padding:14px 0 4px;border-top:1px solid var(--line)}
+.daily-first .daily-check{padding:0}
+.daily-first .daily-check .section{margin:10px 0}
+.daily-first .daily-check .section .eyebrow{margin-bottom:5px}
+.daily-first .daily-check .choice{min-height:72px}
+.daily-first .daily-check .choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
+.daily-first .board-title h2{margin-bottom:8px}
+.daily-first .board-summary{margin-top:8px}
+body[data-chapter=calendar] main>.panel:first-of-type{background:linear-gradient(170deg,var(--surface) 65%,var(--sage));border-radius:27px 27px 27px 8px}
+body[data-chapter=insights] main>.section>.panel{box-shadow:none;border:0;border-radius:0;padding:18px 0;background:transparent;border-top:1px solid var(--line)}
+body[data-chapter=insights] main>.section .empty-story{background:var(--surface);border-radius:20px;padding:14px}
+body[data-chapter=discover] .article-grid .article{box-shadow:none}
+body[data-chapter=log] .symptom-pair{background:var(--paper)}
+body[data-chapter=log] .symptom-pair .chip[aria-pressed=true]{background:var(--sage)}
+@media(max-width:600px){
+.top{height:54px}main{padding-top:17px}
+body[data-chapter=today] .intro{margin-bottom:21px}
+body[data-chapter=today] .intro h1{font-size:clamp(28px,7.9vw,35px);margin:5px 0}
+body[data-chapter=today] .intro p{font-size:13px}
+.universe-hero{padding:14px 12px 10px;gap:6px}
+.universe-hero .hero-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;text-align:left}
+.universe-hero .hero-copy .eyebrow{grid-column:1/-1;font-size:10px}
+.universe-hero .hero-copy h2{font-size:clamp(24px,6.9vw,31px);margin:4px 0;grid-column:1}
+.universe-hero .hero-copy p:not(.eyebrow){grid-column:1;font-size:12px;margin:3px 0}
+.universe-hero .hero-copy .primary{grid-column:2;grid-row:2/4;align-self:center;white-space:nowrap;padding:7px 12px}
+.universe-hero .hero-copy .note{grid-column:1/-1;font-size:11px;margin:5px 0}
+.universe-hero .dial{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:0 7px;max-width:288px}
+.universe-hero .dial svg{width:min(100%,220px);grid-column:1;margin:auto}
+.universe-hero .dial:not(:has(.dial-controls)){grid-template-columns:1fr}
+.universe-hero .dial:not(:has(.dial-controls)) svg{width:180px}
+.universe-hero .dial-controls{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:3px}
+.universe-hero .dial-controls .subtle{min-width:44px;min-height:44px;padding:4px;font-size:11px}
+.universe-hero .orbit-legend,.universe-hero .dial-hint{grid-column:1/-1;margin:3px 0}
+.universe-hero .orbit-legend{font-size:10px}
+.day-ribbon{padding:10px 0 0}.ribbon-heading{margin-bottom:4px}
+.ribbon-day{min-height:54px;gap:2px;padding:5px 2px}.ribbon-day i{width:4px;height:4px}
+.daily-first{margin-top:11px;padding-top:11px}
+.daily-first .daily-check .choice{min-height:65px}
+.daily-first .daily-check .choice svg{width:33px;height:33px}
+.tiny-companion{margin-top:10px}
+}
