@@ -352,3 +352,14 @@ body[data-chapter=discover] main.arrival .intro>.chapter-art{transform-origin:25
 @keyframes universe-mobile{from{opacity:.85;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){main.arrival,main.arrival .intro>.chapter-art,main.arrival .intro:after{animation:none!important}}
 body.quiet main.arrival,body.quiet main.arrival .intro>.chapter-art,body.quiet main.arrival .intro:after{animation:none!important}
+
+
+/* Optional journal reflections, kept visually distinct from recorded observations. */
+.reflection-prompts{margin:12px 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:18px 18px 18px 6px;background:linear-gradient(135deg,var(--surface),var(--sage));color:var(--ink)}
+.reflection-prompts summary{cursor:pointer;font-weight:650;line-height:1.5;min-height:44px;padding-block:10px}
+.reflection-prompts summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.reflection-prompts p,.reflection-prompts li{font-size:14px;line-height:1.6}
+.reflection-prompts ul{padding-inline-start:20px;margin:8px 0}
+.reflection-prompts li+li{margin-top:7px}
+#note{min-height:150px;line-height:1.7;resize:vertical}
+@media(max-width:360px){.reflection-prompts{padding:10px 12px}}
