@@ -33,7 +33,7 @@ function validate(raw){
 }
 function create(storage){
  let data=fresh(),error=null,baseline=null,readable=false;
- function reload(){try{baseline=storage.getItem(KEY);readable=true;data=baseline?validate(JSON.parse(baseline)):fresh();error=null}catch(e){error="Preview storage could not be read. Restore a valid backup before editing."}return snapshot()}
+ function reload(){readable=false;try{baseline=storage.getItem(KEY);readable=true;data=baseline===null?fresh():validate(JSON.parse(baseline));error=null}catch(e){error="Preview storage could not be read. Restore a valid backup before editing."}return snapshot()}
  reload();
  function commit(next,recover=false){if(error&&!recover)throw Error(error);if(!readable||storage.getItem(KEY)!==baseline)throw Error("Journal changed in another tab or storage became unavailable. Reload before saving.");const candidate=validate(next),serialized=JSON.stringify(candidate);storage.setItem(KEY,serialized);baseline=serialized;data=candidate;error=null;return snapshot()}
  function erase(){if(!readable||storage.getItem(KEY)!==baseline)throw Error("Journal changed in another tab. Reload before clearing.");storage.removeItem(KEY);baseline=null;data=fresh();error=null;return snapshot()}
