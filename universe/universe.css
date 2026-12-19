@@ -370,3 +370,22 @@ body.quiet main.arrival,body.quiet main.arrival .intro>.chapter-art,body.quiet m
 .memory-row>strong{font-variant-numeric:tabular-nums}
 .memory-row>span{line-height:1.5}
 @media(max-width:360px){.memory-row{padding:12px}}
+
+
+/* Editorial chapter system: shared typography, distinct surfaces, restrained ornament. */
+.intro{margin-bottom:30px}
+.intro h1{letter-spacing:-.04em;line-height:1.08}
+.intro>.chapter-art{background:radial-gradient(ellipse,var(--chapter-tint) 10%,transparent 74%)}
+.panel h2{letter-spacing:-.025em;line-height:1.2}
+body[data-chapter=today] .universe-hero{border:1px solid var(--line)}
+body[data-chapter=calendar] main>.panel:first-of-type .month-head{padding-bottom:12px;border-bottom:1px solid var(--line)}
+body[data-chapter=log] main>.panel:first-of-type .section{margin-block:18px}
+body[data-chapter=insights] .metrics{gap:10px}
+body[data-chapter=insights] .metric{min-width:0;padding:12px 6px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+body[data-chapter=insights] .metric span{overflow-wrap:anywhere}
+body[data-chapter=discover] .article-grid .article-art{background-image:radial-gradient(ellipse at 50% 60%,var(--surface),transparent 72%),linear-gradient(135deg,var(--chapter-tint),var(--blush))}
+body[data-chapter=discover] .article-grid .article[data-category-value=guide] .article-art{background-image:radial-gradient(ellipse at 50% 60%,var(--surface),transparent 72%),linear-gradient(135deg,var(--gold),var(--sage))}
+body[data-chapter=discover] .article-grid .article[data-category-value=life] .article-art{background-image:radial-gradient(ellipse at 50% 60%,var(--surface),transparent 72%),linear-gradient(135deg,var(--sage),var(--lilac))}
+@media(min-width:901px){main{padding-top:36px}.intro h1{max-width:22ch}.article-grid{gap:20px}.article-copy{padding:20px}.article-grid .article-art{height:150px}}
+@media(max-width:600px){.intro{margin-bottom:23px}.panel h2{line-height:1.25}.article-copy h3{line-height:1.2}.metric span{font-size:11px}}
+@media(forced-colors:active){body[data-chapter=insights] .metric{border-color:CanvasText}}
