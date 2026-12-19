@@ -363,3 +363,10 @@ body.quiet main.arrival,body.quiet main.arrival .intro>.chapter-art,body.quiet m
 .reflection-prompts li+li{margin-top:7px}
 #note{min-height:150px;line-height:1.7;resize:vertical}
 @media(max-width:360px){.reflection-prompts{padding:10px 12px}}
+
+
+/* Discreet journal memories: the entire dated row is an accessible button. */
+.memory-row{margin-block:8px;padding:14px 16px;min-height:56px}
+.memory-row>strong{font-variant-numeric:tabular-nums}
+.memory-row>span{line-height:1.5}
+@media(max-width:360px){.memory-row{padding:12px}}
