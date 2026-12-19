@@ -324,3 +324,15 @@ nav button[aria-current=page],.choice[aria-pressed=true],.day[aria-pressed=true]
 @media(max-width:600px){.world-plant{transform:translate3d(0,calc(-.4 * var(--world-scroll)),0)}.world-right{transform:translate3d(0,calc(-.22 * var(--world-scroll)),0)}}
 @media(prefers-reduced-motion:reduce){.world-wash,.world-petals{transform:none!important}}
 body.quiet .world-wash,body.quiet .world-petals{transform:none!important}
+
+/* Character-specific greetings: purely decorative, never dependent on journal data. */
+.greeted .companion-art[data-companion-style="sprout"] .body{animation:sprout-bloom .85s var(--curve) both}
+.greeted .companion-art[data-companion-style="cloud"] .body{animation:cloud-float .95s ease-in-out both}
+.greeted .companion-art[data-companion-style="moon"] .body{animation:moon-tilt .85s var(--curve) both}
+.greeted .companion-art[data-companion-style="moon"] .friend-sparkle{animation:moon-twinkle .85s ease-in-out both}
+@keyframes sprout-bloom{0%,100%{transform:none}30%{transform:translateY(-8px) scale(1.04,1.07)}65%{transform:scale(1.05,.96)}}
+@keyframes cloud-float{0%,100%{transform:none}40%{transform:translate(3px,-9px) rotate(4deg)}70%{transform:translate(-2px,-4px) rotate(-3deg)}}
+@keyframes moon-tilt{0%,100%{transform:none}35%{transform:rotate(-9deg) translateY(-4px)}70%{transform:rotate(5deg)}}
+@keyframes moon-twinkle{0%,100%{opacity:.5;transform:scale(1)}45%{opacity:1;transform:scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.greeted .companion-art *{animation:none!important}}
+body.quiet .greeted .companion-art *{animation:none!important}
