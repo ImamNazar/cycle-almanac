@@ -336,3 +336,19 @@ body.quiet .world-wash,body.quiet .world-petals{transform:none!important}
 @keyframes moon-twinkle{0%,100%{opacity:.5;transform:scale(1)}45%{opacity:1;transform:scale(1.3)}}
 @media(prefers-reduced-motion:reduce){.greeted .companion-art *{animation:none!important}}
 body.quiet .greeted .companion-art *{animation:none!important}
+
+/* Chapter entrances: restrained directional movement with a separate illustrated reveal. */
+main.arrival[data-direction=forward]{animation:universe-forward .38s var(--curve)}
+main.arrival[data-direction=back]{animation:universe-back .38s var(--curve)}
+main.arrival .intro>.chapter-art{animation:universe-illustration .52s var(--curve)}
+main.arrival .intro:after{animation:universe-rule .42s var(--curve);transform-origin:left center}
+@keyframes universe-forward{from{opacity:.78;transform:translate3d(12px,5px,0)}to{opacity:1;transform:none}}
+@keyframes universe-back{from{opacity:.78;transform:translate3d(-12px,5px,0)}to{opacity:1;transform:none}}
+@keyframes universe-illustration{from{opacity:.65;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes universe-rule{from{transform:scaleX(.45)}to{transform:scaleX(1)}}
+body[data-chapter=calendar] main.arrival .intro>.chapter-art{transform-origin:50% 80%}
+body[data-chapter=discover] main.arrival .intro>.chapter-art{transform-origin:25% 80%}
+@media(max-width:600px){main.arrival[data-direction]{animation-name:universe-mobile;animation-duration:.27s}}
+@keyframes universe-mobile{from{opacity:.85;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){main.arrival,main.arrival .intro>.chapter-art,main.arrival .intro:after{animation:none!important}}
+body.quiet main.arrival,body.quiet main.arrival .intro>.chapter-art,body.quiet main.arrival .intro:after{animation:none!important}
