@@ -5,3 +5,14 @@ const clean=U.create(storage);const old=clean.export();assert.throws(()=>clean.b
 const tabOne=U.create(storage),tabTwo=U.create(storage);tabOne.patch("2026-12-04",{mood:3});assert.throws(()=>tabTwo.patch("2026-12-05",{mood:2}));tabTwo.reload();tabTwo.patch("2026-12-05",{mood:2});assert.equal(tabTwo.snapshot().logs["2026-12-04"].mood,3);assert.throws(()=>tabOne.erase());tabTwo.personalize({companionStyle:"cloud",showGarden:false,showCompanion:false,showComfort:false});assert.equal(U.create(storage).snapshot().universe.companionStyle,"cloud");assert.equal(U.create(storage).snapshot().universe.showGarden,false);storage.removeItem=k=>m.delete(k);tabTwo.erase();assert.equal(m.has(U.KEY),false);assert.equal(Object.keys(tabTwo.snapshot().logs).length,0);assert.equal(m.get(U.LEGACY),before);console.log("Stale-tab protection, customization and preview-only reset passed");
 
 const migration=U.create(storage);migration.patch("2026-12-01",{note:"preview wins",mood:3});migration.patch("2026-12-02",{energy:4});migration.personalize({companionStyle:"moon"});const beforeImport=migration.export();const plan=migration.previewLegacy();assert.equal(plan.originalCount,1);assert.equal(plan.conflicts,1);assert.equal(plan.combined,1);assert.equal(migration.export(),beforeImport);migration.mergeLegacy();const imported=migration.snapshot();assert.equal(imported.logs["2026-12-01"].note,"preview wins");assert.equal(imported.logs["2026-12-01"].bbt,36.5);assert.equal(imported.logs["2026-12-01"].flow,3);assert.equal(imported.logs["2026-12-02"].energy,4);assert.equal(imported.universe.companionStyle,"moon");assert.equal(m.get(U.LEGACY),before);const once=migration.export();migration.mergeLegacy();assert.equal(migration.export(),once);console.log("Non-destructive import, preview precedence and idempotence passed");
+
+
+ // Empty stored data is corruption, not a fresh journal. A failed read must block destructive writes.
+const faultMap=new Map([[U.KEY,""]]);let readFails=false;
+const faultStorage={getItem:k=>{if(readFails)throw Error("unavailable");return faultMap.has(k)?faultMap.get(k):null},setItem:(k,v)=>faultMap.set(k,v),removeItem:k=>faultMap.delete(k)};
+const faulty=U.create(faultStorage);assert.ok(faulty.error);assert.throws(()=>faulty.patch("2026-12-01",{mood:3}));assert.equal(faultMap.get(U.KEY),"");
+faulty.restore(JSON.stringify(U.fresh()));assert.equal(faulty.error,null);const saved=faultMap.get(U.KEY);
+readFails=true;faulty.reload();assert.ok(faulty.error);readFails=false;
+assert.throws(()=>faulty.erase());assert.throws(()=>faulty.restore(JSON.stringify(U.fresh())));assert.equal(faultMap.get(U.KEY),saved);
+faulty.reload();assert.equal(faulty.error,null);faulty.patch("2026-12-01",{mood:3});assert.equal(faulty.snapshot().logs["2026-12-01"].mood,3);
+console.log("Empty storage and interrupted read safeguards passed");
