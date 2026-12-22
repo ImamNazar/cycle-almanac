@@ -396,3 +396,18 @@ body[data-chapter=discover] .article-grid .article[data-category-value=life] .ar
 .library-pagination button{min-width:180px;border:1px solid var(--line);background:var(--surface);padding:12px 24px}
 .article-copy h3[tabindex="-1"]{scroll-margin-block:24px 110px}
 .article-copy h3:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:3px}
+
+/* Journal: native disclosure controls, with recorded/unsaved state. */
+.journal-fold{border:1px solid var(--line);background:var(--surface);border-radius:22px 22px 22px 8px;padding:0 16px;margin:12px 0}
+.journal-fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;min-height:74px;padding:12px 0;color:var(--ink)}
+.journal-fold summary::-webkit-details-marker{display:none}
+.journal-fold summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.fold-label{display:grid;gap:5px;min-width:0}
+.fold-label strong{font:600 clamp(19px,4.5vw,24px)/1.2 Fraunces,Georgia,serif}
+.fold-label small{font-size:13px;color:var(--muted)}
+.fold-chevron{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:var(--sage);font-size:21px;color:var(--ink)}
+.journal-fold[open] .fold-chevron{transform:rotate(180deg)}
+.fold-content{border-top:1px solid var(--line);padding:14px 0 18px}
+.fold-content .row{flex-wrap:wrap}
+summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:360px){.journal-fold{padding-inline:12px}}
