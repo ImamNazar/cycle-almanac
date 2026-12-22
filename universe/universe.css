@@ -389,3 +389,10 @@ body[data-chapter=discover] .article-grid .article[data-category-value=life] .ar
 @media(min-width:901px){main{padding-top:36px}.intro h1{max-width:22ch}.article-grid{gap:20px}.article-copy{padding:20px}.article-grid .article-art{height:150px}}
 @media(max-width:600px){.intro{margin-bottom:23px}.panel h2{line-height:1.25}.article-copy h3{line-height:1.2}.metric span{font-size:11px}}
 @media(forced-colors:active){body[data-chapter=insights] .metric{border-color:CanvasText}}
+
+/* Bounded reading shelf: keyboard focus follows the next newly revealed article. */
+.library-pagination{display:flex;justify-content:center;margin:22px 0 12px}
+.library-pagination[hidden]{display:none!important}
+.library-pagination button{min-width:180px;border:1px solid var(--line);background:var(--surface);padding:12px 24px}
+.article-copy h3[tabindex="-1"]{scroll-margin-block:24px 110px}
+.article-copy h3:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:3px}
