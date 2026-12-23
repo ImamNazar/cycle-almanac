@@ -1,0 +1,40 @@
+name: Little Universe cross-browser
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'universe/**'
+      - 'assets/js/**'
+      - 'tests/universe-compat.cjs'
+      - '.github/workflows/universe-compat.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser runner
+        run: |
+          npm install --no-save playwright@1.56.1
+          for source in /etc/apt/sources.list.d/*; do
+            if [ -f "$source" ] && grep -q 'packages.microsoft.com' "$source"; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Verify responsive interactions
+        run: node tests/universe-compat.cjs ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: universe-compat-${{ matrix.browser }}
+          path: universe-compat/
+          if-no-files-found: warn

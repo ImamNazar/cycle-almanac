@@ -1,0 +1,39 @@
+name: Package Little Universe preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'universe/**'
+      - 'assets/**'
+      - '.github/workflows/universe-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check isolated preview inputs
+        run: |
+          test "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" != "main"
+          test -f universe/index.html
+          test -f universe/manifest.webmanifest
+          test -f universe/store.js
+          node tests/universe-store.cjs
+      - name: Package independent preview and local assets
+        run: |
+          mkdir -p preview/assets/js preview/assets/fonts preview/assets/icons
+          cp -R universe preview/
+          cp assets/js/{engine,content}.js preview/assets/js/
+          cp assets/fonts/{fraunces,figtree}.woff2 preview/assets/fonts/
+          cp -R assets/icons/. preview/assets/icons/
+          printf '%s\n' 'Almanac — A Little Universe (independent preview)' 'Extract this archive, then run python3 -m http.server 8080 from the extracted folder and open http://localhost:8080/universe/.' 'Use a separate origin for testing. No server accounts or cloud storage. Journal data is local to the browser and origin. Export a backup before clearing browser data.' > preview/START-HERE.txt
+          printf '%s\n' "$GITHUB_SHA" > preview/BUILD.txt
+          cd preview
+          zip -qr ../almanac-little-universe-preview.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: almanac-little-universe-preview
+          path: almanac-little-universe-preview.zip
+          retention-days: 14
