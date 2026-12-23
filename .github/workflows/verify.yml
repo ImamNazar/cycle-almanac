@@ -37,6 +37,8 @@ jobs:
         run: node tests/browser.test.js
       - name: Verify Little Universe independent preview
         run: node tests/universe-browser.cjs
+      - name: Check same-origin preview coexistence and rollback
+        run: node tests/universe-coexistence.cjs
       - name: Upload Universe screenshots
         if: always()
         uses: actions/upload-artifact@v4
