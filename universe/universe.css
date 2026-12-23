@@ -411,3 +411,6 @@ body[data-chapter=discover] .article-grid .article[data-category-value=life] .ar
 .fold-content .row{flex-wrap:wrap}
 summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:360px){.journal-fold{padding-inline:12px}}
+
+/* Four pain choices should use four columns, not leave a fifth empty slot. */
+.check-grid--pain{grid-template-columns:repeat(4,minmax(0,1fr))}
